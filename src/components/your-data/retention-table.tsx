@@ -35,6 +35,20 @@ const rows: {
     ),
   },
   {
+    what: "Your data at Didit",
+    download: false,
+    outcome: "deleted",
+    label: "deleted",
+    why: (
+      <>
+        Only if you used the ID check with Didit. Didit already deleted your
+        photos and the details from your ID when we recorded your result.
+        When you delete your account, we tell Didit to delete the template of
+        your face too. Without that, Didit deletes it after 365 days.
+      </>
+    ),
+  },
+  {
     what: "Your account and profile",
     download: true,
     outcome: "deleted",

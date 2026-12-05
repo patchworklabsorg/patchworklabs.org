@@ -51,6 +51,7 @@ export const metadata: Metadata = {
 const sections = [
   { id: "open", label: "The community is open" },
   { id: "id-check", label: "The ID check" },
+  { id: "didit", label: "The ID check with Didit" },
   { id: "collect", label: "What we collect" },
   { id: "under-18", label: "Members under 18" },
   { id: "demographics", label: "Demographics" },
@@ -65,6 +66,11 @@ const collected = [
     title: "Your ID",
     body: "A photo or scan of a government ID: a passport, a national ID card, a driving licence or a residence permit. We use it to check that you are a real person, and to confirm your age and where you live. We use it for the ID check and nothing else.",
     className: "bg-grape-soft patch-tilt-l",
+  },
+  {
+    title: "A face template at Didit",
+    body: "Only if you use the ID check with Didit. Didit turns your selfie into a template: numbers, not a photo. Didit keeps it for us for up to 365 days, to spot one person who verifies under two names. We never hold it ourselves.",
+    className: "bg-orchid-soft patch-tilt-r",
   },
   {
     title: "The call record",
@@ -126,7 +132,9 @@ export default function YourData() {
           Before you get program resources, like compute or grant money, we
           check your ID on a live video call that is never recorded. We delete
           your ID images 7 days after you pass, or 30 days after you
-          don&rsquo;t. Nobody here can read your
+          don&rsquo;t. Some members can show their ID to Didit, an ID check
+          company, instead. Then we never get the images, and Didit deletes
+          them when we record your result. Nobody here can read your
           demographic answers in Weave. When you delete your account, your readable
           data goes, and we tell you exactly what stays and why.
         </p>
@@ -142,7 +150,7 @@ export default function YourData() {
           covers everything else we collect.
         </p>
         <p className="mt-4 text-sm text-ink-soft">
-          Last updated November 8, 2026.
+          Last updated December 4, 2026.
         </p>
 
         <nav
@@ -206,8 +214,13 @@ export default function YourData() {
       <section id="id-check" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">How the ID check works</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Everyone goes through the same steps. Our own team does too. There
-          are no shortcuts, because shortcuts are where fraud gets in.
+          Everyone gets the same check. Our own team does too. There are no
+          shortcuts, because shortcuts are where fraud gets in. Most members
+          do it with us, in the four steps below. Some members can{" "}
+          <a href="#didit" className="font-medium text-grape hover:underline">
+            do it with Didit
+          </a>{" "}
+          instead.
         </p>
 
         <VerificationFlow />
@@ -273,6 +286,78 @@ export default function YourData() {
         />
       </section>
 
+      {/* The ID check with Didit */}
+      <section id="didit" className="scroll-mt-6 py-8">
+        <h2 className="font-display text-3xl font-bold">
+          The ID check with Didit
+        </h2>
+        <p className="mt-4 max-w-2xl text-lg text-ink-soft">
+          Didit is an identity verification company. We are opening this way
+          to members a few at a time. If you see it on your verification page,
+          you can choose it. You can always choose the upload and the call
+          instead.
+        </p>
+        <ol className="mt-8 max-w-2xl space-y-4 text-ink-soft">
+          <li>
+            <span className="font-semibold text-ink">
+              1. You show your ID to Didit.
+            </span>{" "}
+            On Didit&rsquo;s page, you take a photo of your ID and a selfie.
+            We never get the photos.
+          </li>
+          <li>
+            <span className="font-semibold text-ink">2. Didit checks them.</span>{" "}
+            Didit checks that the ID is real, that you are a live person, and
+            that your face matches the ID.
+          </li>
+          <li>
+            <span className="font-semibold text-ink">
+              3. Didit tells us what the ID says.
+            </span>{" "}
+            We get the details on your ID, like your name, your birthday and
+            the document number. We compare them with your account and make
+            the{" "}
+            <a href="#knot" className="font-medium text-grape hover:underline">
+              Knot
+            </a>{" "}
+            fingerprints from them. We do not keep the details.
+          </li>
+          <li>
+            <span className="font-semibold text-ink">4. A decision.</span> If
+            everything matches, you are verified, with no video call. If
+            something does not line up, a person on our verification team
+            looks, and we ask you for the video call after all.
+          </li>
+        </ol>
+
+        <div className="patch mt-8 max-w-2xl bg-orchid-soft p-6 sm:p-8">
+          <h3 className="font-display text-2xl font-bold">
+            What Didit gets, and what it keeps
+          </h3>
+          <Bullets
+            items={[
+              "We send Didit your Weave ID, so the check is filed under the right account. We do not send your name or your email address. Didit reads your name from the ID you show.",
+              "Didit stores the photos of your ID and your selfie in the European Union. We tell Didit to delete them, and the details it read, as soon as we record your result. That is true if you pass and if you don’t.",
+              "Didit keeps one thing after that: a template of your face. It is a list of numbers, not a photo. Didit compares each new selfie with the templates, only for us. It shows when one person tries to verify under two names.",
+              "Didit keeps the template for up to 365 days. We tell Didit to delete it sooner when you delete your account.",
+              "If a face matches a template under a different name, nobody is denied by that alone. A person on our verification team looks at it.",
+            ]}
+          />
+        </div>
+
+        <h3 className="font-display mt-10 text-2xl font-bold">
+          If you are under 18
+        </h3>
+        <Bullets
+          items={[
+            "You show your own ID to Didit, like everyone else.",
+            "Your parent or guardian can show their ID to Didit too, from the page where they gave consent. If you both pass, you need no video call. If they would rather not, you do the call together.",
+            "From your parent or guardian’s check, we keep only the result and the date. We check that they are 18 or older, and that the name on the ID is the name they signed with. We keep no detail from their ID.",
+            "Didit keeps a face template for your parent or guardian too, for up to 365 days. We tell Didit to delete it sooner when they take back their consent, or when you delete your account.",
+          ]}
+        />
+      </section>
+
       {/* What we collect */}
       <section id="collect" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
@@ -309,7 +394,7 @@ export default function YourData() {
         </p>
         <Bullets
           items={[
-            "A parent or guardian must be on the video call with you. You can’t pass the check without them.",
+            "A parent or guardian must be on the video call with you. You can’t pass the check without them. The one exception is the ID check with Didit: if you and your parent or guardian both pass it, there is no call.",
             "We keep the guardian contact until you turn 18 or leave the program. When you delete your account, we delete it.",
             <>
               Parents and guardians can email{" "}
@@ -377,8 +462,9 @@ export default function YourData() {
       <section id="id-images" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">Your ID images</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Your ID images are encrypted from the moment they arrive until we
-          delete them. Sealing is how we lock them until then. It is not a way
+          This is about the images you send to us. If you use the ID check
+          with Didit, we never get your images. Your ID images are encrypted
+          from the moment they arrive until we delete them. Sealing is how we lock them until then. It is not a way
           to keep them longer. Here is what happens, in order:
         </p>
         <ol className="mt-6 max-w-2xl space-y-4 text-ink-soft">
