@@ -132,7 +132,7 @@ export default function YourData() {
           Before you get program resources, like compute or grant money, we
           check your ID on a live video call that is never recorded. We delete
           your ID images 7 days after you pass, or 30 days after you
-          don&rsquo;t. Some members can show their ID to Didit, an ID check
+          don&rsquo;t. You can show your ID to Didit, an ID check
           company, instead. Then we never get the images, and Didit deletes
           them when we record your result. Nobody here can read your
           demographic answers in Weave. When you delete your account, your readable
@@ -215,8 +215,8 @@ export default function YourData() {
         <h2 className="font-display text-3xl font-bold">How the ID check works</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           Everyone gets the same check. Our own team does too. There are no
-          shortcuts, because shortcuts are where fraud gets in. Most members
-          do it with us, in the four steps below. Some members can{" "}
+          shortcuts, because shortcuts are where fraud gets in. You can
+          do it with us, in the four steps below. Or you can{" "}
           <a href="#didit" className="font-medium text-grape hover:underline">
             do it with Didit
           </a>{" "}
@@ -292,10 +292,9 @@ export default function YourData() {
           The ID check with Didit
         </h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Didit is an identity verification company. We are opening this way
-          to members a few at a time. If you see it on your verification page,
-          you can choose it. You can always choose the upload and the call
-          instead.
+          Didit is an identity verification company. You can choose this way
+          on your verification page. You can always choose the upload and the
+          call instead.
         </p>
         <ol className="mt-8 max-w-2xl space-y-4 text-ink-soft">
           <li>
@@ -340,7 +339,7 @@ export default function YourData() {
               "Didit stores the photos of your ID and your selfie in the European Union. We tell Didit to delete them, and the details it read, as soon as we record your result. That is true if you pass and if you don’t.",
               "Didit keeps one thing after that: a template of your face. It is a list of numbers, not a photo. Didit compares each new selfie with the templates, only for us. It shows when one person tries to verify under two names.",
               "Didit keeps the template for up to 365 days. We tell Didit to delete it sooner when you delete your account.",
-              "If a face matches a template under a different name, nobody is denied by that alone. A person on our verification team looks at it.",
+              "If a face matches a template under a different name, that is a signal for our verification team, not a decision. A person on the team looks at it, and nobody is denied by the match alone.",
             ]}
           />
         </div>
