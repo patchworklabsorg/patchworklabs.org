@@ -37,7 +37,7 @@ export default function Imprint() {
             ))}
           </p>
           <p className="mt-4 text-ink-soft">
-            Represented by: Jasper Mayone, Founder &amp; Operations Director
+            Represented by: Jasper Mayone, Founder &amp; Director of Programs
           </p>
         </div>
       </section>
