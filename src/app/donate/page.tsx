@@ -32,7 +32,7 @@ function Mail({ to, subject }: { to: string; subject?: string }) {
 const uses = [
   {
     name: "Compute",
-    body: "GPU time for Project Ganymede projects. Our first project needed about $20 of GPU time, so a small gift goes a long way.",
+    body: "GPU time for Project Ganymede projects. Our first project asked for about $20 of GPU time, so a small gift goes a long way.",
     className: "bg-sky-soft patch-tilt-l",
   },
   {
@@ -60,10 +60,13 @@ const methods: Method[] = [
     body: (
       <>
         <p>
-          This is the easiest way for us to receive a gift, and we pay no fees on it.
-          Email <Mail to={DONATE_EMAIL} subject="Bank transfer" /> and we will
-          send you our bank details. We never post them on the web, so please
-          check that they come from a patchworklabs.org address.
+          This is the easiest way for us to receive a gift. Email{" "}
+          <Mail to={DONATE_EMAIL} subject="Bank transfer" /> and we will send
+          you our bank details. We never post them on the web, and they never
+          change. Before your first transfer, confirm them on a call with{" "}
+          {DONOR_CONTACTS.map((p) => p.name).join(" or ")}. If an email ever
+          tells you our details have changed, don&rsquo;t send money: call us
+          first.
         </p>
       </>
     ),
@@ -74,8 +77,8 @@ const methods: Method[] = [
     body: (
       <>
         <p>
-          Make the check payable to <strong>{LEGAL_NAME}</strong> and mail it
-          to the address in the{" "}
+          Make the check payable to <strong>{LEGAL_NAME}</strong> and mail it to
+          the address in the{" "}
           <a href="#details" className={linkClass}>
             details for your records
           </a>
@@ -94,7 +97,7 @@ const methods: Method[] = [
           Recommend a grant to <strong>{LEGAL_NAME}</strong>, EIN{" "}
           <strong>{EIN}</strong>, from your fund&rsquo;s site. Most funds find
           us by the EIN. If your fund needs a contact person, use{" "}
-          {DONOR_CONTACTS[0].name} at <Mail to={DONOR_CONTACTS[0].email} />.
+          <Mail to={DONATE_EMAIL} />.
         </p>
       </>
     ),
@@ -105,9 +108,11 @@ const methods: Method[] = [
     body: (
       <>
         <p>
-          Many employers match gifts to 501(c)(3) organizations. Give in any way
-          on this page, then ask your employer to match it with our EIN,{" "}
-          {EIN}. If they need a form from us, email{" "}
+          Many employers match personal gifts of money, such as a check or a
+          bank transfer, to 501(c)(3) organizations. Give, then ask your
+          employer to match it with our EIN, {EIN}. Some employers first need us
+          to be listed on their giving platform. If they need a form or a
+          listing from us, email{" "}
           <Mail to={DONATE_EMAIL} subject="Employer match" />.
         </p>
       </>
@@ -197,8 +202,9 @@ export default function Donate() {
         </div>
         <p className="mt-8 max-w-2xl text-lg text-ink-soft">
           You can give to Patchwork Labs as a whole, or to one program, like
-          Project Ganymede. Money given to one program stays with that program
-          and pays only for it.
+          Project Ganymede. We use a gift marked for a program for that program.
+          If the program ends or has all the money it needs, we use the gift
+          where it is needed most.
         </p>
       </section>
 
@@ -262,7 +268,10 @@ export default function Donate() {
           </dl>
         </div>
         <p className="mt-6 max-w-2xl text-lg text-ink-soft">
-          We send a written receipt for every gift, for your tax records.
+          We send a written acknowledgment for gifts you give to us directly,
+          for your tax records. If you give through a donor-advised fund or an
+          employer, they send the receipt. For hardware and other goods, we
+          describe what you gave, and you set its value.
         </p>
       </section>
 
@@ -270,8 +279,8 @@ export default function Donate() {
       <section id="talk" className="scroll-mt-8 py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Talk to a person</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          Questions about a gift, or about where the money goes? Email either
-          of us and we&rsquo;ll set up a call.
+          Questions about a gift, or about where the money goes? Email either of
+          us and we&rsquo;ll set up a call.
         </p>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {DONOR_CONTACTS.map((person, i) => (

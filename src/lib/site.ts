@@ -9,10 +9,14 @@ export const PRIVACY_EMAIL = "privacy@patchworklabs.org";
 export const DONATE_EMAIL = "jasper@patchworklabs.org";
 // Jasper and Kieran share donor work. The donate page lists both.
 export const DONOR_CONTACTS = [
-  { name: "Jasper Mayone", role: "Founder", email: "jasper@patchworklabs.org" },
+  {
+    name: "Jasper Mayone",
+    role: "Founder & Director of Programs",
+    email: "jasper@patchworklabs.org",
+  },
   {
     name: "Kieran Klukas",
-    role: "Board Secretary",
+    role: "Board Secretary/Treasurer",
     email: "kieran@patchworklabs.org",
   },
 ] as const;

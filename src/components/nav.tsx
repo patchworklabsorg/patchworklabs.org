@@ -30,7 +30,7 @@ export default function Nav() {
         </Link>
 
         {/* Desktop links */}
-        <nav className="hidden items-center gap-7 text-sm font-medium sm:flex">
+        <nav className="hidden items-center gap-7 text-sm font-medium md:flex">
           <Link href="/ganymede" className="hover:text-grape hover:underline">
             Project Ganymede
           </Link>
@@ -50,7 +50,7 @@ export default function Nav() {
         </nav>
 
         {/* Mobile menu toggle */}
-        <div className="flex items-center gap-3 sm:hidden">
+        <div className="flex items-center gap-3 md:hidden">
           <ThemeToggle />
           <button
             type="button"
@@ -65,7 +65,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <nav className="patch mt-4 flex flex-col gap-4 bg-paper p-5 text-sm font-medium sm:hidden">
+        <nav className="patch mt-4 flex flex-col gap-4 bg-paper p-5 text-sm font-medium md:hidden">
           <Link
             href="/ganymede"
             onClick={close}
