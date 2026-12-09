@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
-import { SLACK_URL } from "@/lib/site";
+import { DONATE_PATH, SLACK_URL } from "@/lib/site";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -36,6 +36,9 @@ export default function Nav() {
           </Link>
           <Link href="/team" className="hover:text-grape hover:underline">
             Team
+          </Link>
+          <Link href={DONATE_PATH} className="hover:text-grape hover:underline">
+            Donate
           </Link>
           <a
             href={SLACK_URL}
@@ -76,6 +79,13 @@ export default function Nav() {
             className="hover:text-grape hover:underline"
           >
             Team
+          </Link>
+          <Link
+            href={DONATE_PATH}
+            onClick={close}
+            className="hover:text-grape hover:underline"
+          >
+            Donate
           </Link>
           <a
             href={SLACK_URL}
