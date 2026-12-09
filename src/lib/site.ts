@@ -7,6 +7,30 @@ export const CONTACT_EMAIL = "team@patchworklabs.org";
 export const PRIVACY_EMAIL = "privacy@patchworklabs.org";
 // Financial contributions and project collaborations go straight to Jasper.
 export const DONATE_EMAIL = "jasper@patchworklabs.org";
+// Jasper and Kieran share donor work. The donate page lists both.
+export const DONOR_CONTACTS = [
+  {
+    name: "Jasper Mayone",
+    role: "Founder & Director of Programs",
+    email: "jasper@patchworklabs.org",
+  },
+  {
+    name: "Kieran Klukas",
+    role: "Board Secretary/Treasurer",
+    email: "kieran@patchworklabs.org",
+  },
+] as const;
+export const DONATE_PATH = "/donate";
+
+// The organization exactly as the IRS lists it. Donor-advised funds, checks
+// and bequests must use this name, EIN and address.
+export const LEGAL_NAME = "Patchwork Labs";
+export const EIN = "39-3310316";
+export const MAILING_ADDRESS = [
+  "36 Old Quarry Road",
+  "Fayston, VT 05673",
+  "United States",
+] as const;
 // Project Ganymede inbox: project pitches and resource donations.
 export const GANYMEDE_EMAIL = "ganymede@patchworklabs.org";
 

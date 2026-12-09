@@ -3,6 +3,8 @@ import {
   CONTACT_EMAIL,
   DATA_PAGE_PATH,
   DONATE_EMAIL,
+  DONATE_PATH,
+  EIN,
   SLACK_URL,
 } from "@/lib/site";
 
@@ -15,11 +17,11 @@ export default function Footer() {
             Patchwork Labs
           </p>
           <p>
-            A registered 501(c)(3) nonprofit organization (EIN: 39-3310316),
-            founded in 2025.
+            A registered 501(c)(3) nonprofit organization (EIN: {EIN}), founded
+            in 2025.
           </p>
           <p>
-            Questions, partnerships, or funding inquiries:{" "}
+            Questions or partnerships:{" "}
             <a
               href={`mailto:${CONTACT_EMAIL}`}
               className="font-medium text-grape hover:underline"
@@ -28,8 +30,14 @@ export default function Footer() {
             </a>
           </p>
           <p>
-            Making a financial contribution, or want to work on a project with
-            us? Email Jasper directly:{" "}
+            Want to support our work? Every way to give is on our{" "}
+            <Link
+              href={DONATE_PATH}
+              className="font-medium text-grape hover:underline"
+            >
+              donate page
+            </Link>
+            , or email Jasper directly:{" "}
             <a
               href={`mailto:${DONATE_EMAIL}`}
               className="font-medium text-grape hover:underline"
@@ -47,6 +55,9 @@ export default function Footer() {
           </Link>
           <Link href="/team" className="hover:text-grape hover:underline">
             Team
+          </Link>
+          <Link href={DONATE_PATH} className="hover:text-grape hover:underline">
+            Donate
           </Link>
           <Link href="/conduct" className="hover:text-grape hover:underline">
             Code of conduct

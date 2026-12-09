@@ -4,7 +4,7 @@ import { GeistSans } from "geist/font/sans";
 import Nav from "@/components/nav";
 import Footer from "@/components/footer";
 import { shantellSans } from "@/lib/fonts";
-import { SITE_URL } from "@/lib/site";
+import { EIN, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -65,7 +65,7 @@ const organizationJsonLd = {
     name: "Jasper Mayone",
   },
   nonprofitStatus: "Nonprofit501c3",
-  taxID: "39-3310316",
+  taxID: EIN,
   description:
     "A community of makers from around the world. Grants for hardware, access to compute, and people who help each other build.",
 };
