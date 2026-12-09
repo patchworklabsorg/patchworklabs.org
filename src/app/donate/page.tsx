@@ -7,13 +7,39 @@ import {
   GANYMEDE_EMAIL,
   LEGAL_NAME,
   MAILING_ADDRESS,
+  SITE_URL,
 } from "@/lib/site";
 
+const description =
+  "How to give to Patchwork Labs, a 501(c)(3) nonprofit: bank transfer, check, donor-advised fund, employer match, stock, bequest or hardware. Every method, with our EIN and mailing address.";
+
+// Page-level openGraph/twitter replace the layout's objects wholesale, so the
+// shared image and site fields are repeated here.
 export const metadata: Metadata = {
   title: "Donate",
-  description:
-    "How to give to Patchwork Labs, a 501(c)(3) nonprofit: bank transfer, check, donor-advised fund, employer match, stock, bequest or hardware. Every method, with our EIN and mailing address.",
+  description,
   alternates: { canonical: "/donate" },
+  openGraph: {
+    title: "Donate | Patchwork Labs",
+    description,
+    url: `${SITE_URL}/donate`,
+    siteName: "Patchwork Labs",
+    type: "website",
+    images: [
+      {
+        url: "/og.png",
+        width: 1200,
+        height: 630,
+        alt: "Patchwork Labs: a community of makers, stitched together from around the world.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Donate | Patchwork Labs",
+    description,
+    images: ["/og.png"],
+  },
 };
 
 const linkClass = "font-medium text-grape hover:underline";

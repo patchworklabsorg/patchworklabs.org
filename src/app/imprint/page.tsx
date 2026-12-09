@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL, EIN, MAILING_ADDRESS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Imprint",
@@ -26,15 +26,15 @@ export default function Imprint() {
         <div className="patch mt-8 max-w-2xl bg-grape-soft p-6 sm:p-8">
           <p className="font-display text-xl font-bold">Patchwork Labs</p>
           <p className="mt-2 text-ink-soft">
-            A registered 501(c)(3) nonprofit organization (EIN: 39-3310316),
+            A registered 501(c)(3) nonprofit organization (EIN: {EIN}),
             incorporated in the United States.
           </p>
           <p className="mt-4 text-ink-soft">
-            36 Old Quarry Road
-            <br />
-            Fayston, VT 05673
-            <br />
-            United States
+            {MAILING_ADDRESS.map((line) => (
+              <span key={line} className="block">
+                {line}
+              </span>
+            ))}
           </p>
           <p className="mt-4 text-ink-soft">
             Represented by: Jasper Mayone, Founder &amp; Operations Director

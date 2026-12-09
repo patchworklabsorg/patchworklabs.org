@@ -4,6 +4,7 @@ import {
   DATA_PAGE_PATH,
   DONATE_EMAIL,
   DONATE_PATH,
+  EIN,
   SLACK_URL,
 } from "@/lib/site";
 
@@ -16,8 +17,8 @@ export default function Footer() {
             Patchwork Labs
           </p>
           <p>
-            A registered 501(c)(3) nonprofit organization (EIN: 39-3310316),
-            founded in 2025.
+            A registered 501(c)(3) nonprofit organization (EIN: {EIN}), founded
+            in 2025.
           </p>
           <p>
             Questions or partnerships:{" "}
