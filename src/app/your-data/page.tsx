@@ -326,7 +326,8 @@ export default function YourData() {
             everything matches your account and the Knot finds no other
             account, you are verified, with no video call. If the name or the
             birthday on your ID is different from your account, the check
-            stops, and you start again with Didit or with an upload. In some
+            stops, and you start again with Didit or with an upload. The
+            check stops too if Didit declines the ID or cannot read it. In some
             cases you still have the video call, for example when your ID
             shows only the city where you were born.
           </li>
@@ -338,7 +339,7 @@ export default function YourData() {
           </h3>
           <Bullets
             items={[
-              "We send Didit your Weave ID, so the check is filed under the right account. Didit keeps it with the template of your face. We do not send your name or your email address. Didit reads your name from the ID you show.",
+              "We send Didit your Weave ID and the id of the check, so the check is filed under the right account. Didit keeps it with the template of your face. We do not send your name or your email address. Didit reads your name from the ID you show.",
               "Didit stores the photos of your ID and your selfie in the European Union. Didit keeps them until we make the final decision: right after Didit’s check, or after your video call if you need one. Then we tell Didit to delete them, and the details it read. That is true if you pass and if you don’t, and also when the check stops or you delete your account first.",
               "Didit keeps one thing after that: a template of your face. It is a list of numbers, not a photo. Didit compares each new selfie with the templates, only for us. It shows when one person tries to verify under two names.",
               "Didit keeps the template for up to 365 days. We tell Didit to delete it sooner when you delete your account.",
