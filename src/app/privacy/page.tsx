@@ -62,7 +62,7 @@ const guardianRetention = [
   "We keep a consent and the parent or guardian's contact details while the member is under 18 and has an account. When the member turns 18 or deletes their account, we delete them.",
   "If a parent or guardian does not answer, we delete their name and email address 30 days after the link expires.",
   "A parent or guardian can take their consent back at any time from the link in their email.",
-  "A parent or guardian can choose to show their own ID to Didit, an ID check company, so the member needs no video call. We keep only the result and the date. Didit deletes the photos when we record the result. It keeps a template of the face (numbers, not a photo) for up to 365 days, and we tell Didit to delete it sooner when the consent is taken back.",
+  "A parent or guardian can choose to show their own ID to Didit, an ID check company, so the member needs no video call. We keep only the result and the date. Didit deletes the photos and the details it read when we record the result. It keeps a template of the face (numbers, not a photo) for up to 365 days, and we tell Didit to delete it sooner when the consent is taken back.",
 ];
 
 export default function Privacy() {
@@ -77,7 +77,7 @@ export default function Privacy() {
           and you can email us any time to see or delete what we have. Here is
           the longer version, in plain English.
         </p>
-        <p className="mt-4 text-sm text-ink-soft">Last updated December 4, 2026.</p>
+        <p className="mt-4 text-sm text-ink-soft">Last updated December 13, 2026.</p>
         <Link
           href={DATA_PAGE_PATH}
           className="patch group mt-8 block max-w-2xl bg-teal-soft p-6 transition-transform hover:-translate-y-0.5"

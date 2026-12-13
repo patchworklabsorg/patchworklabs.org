@@ -42,7 +42,7 @@ const rows: {
     why: (
       <>
         Only if you used the ID check with Didit. Didit already deleted your
-        photos and the details from your ID when we recorded your result.
+        photos and the details from your ID when we made the final decision, or when the check stopped.
         When you delete your account, we tell Didit to delete the template of
         your face too. Without that, Didit deletes it after 365 days.
       </>
