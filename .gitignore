@@ -50,3 +50,6 @@ src/fonts/KawaiiStitch.ttf
 *.png
 !public/**/*.png
 !src/app/icon.png
+# Letterhead images for the gift letter (the signature is not here: it comes
+# from an env var, so it never lands in this public repo)
+!src/lib/donation-letter/assets/*.png

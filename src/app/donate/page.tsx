@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import {
+  DONATE_CARD_URL,
   DONATE_EMAIL,
   DONOR_CONTACTS,
   EIN,
@@ -11,7 +12,7 @@ import {
 } from "@/lib/site";
 
 const description =
-  "How to give to Patchwork Labs, a 501(c)(3) nonprofit: bank transfer, check, donor-advised fund, employer match, stock, bequest or hardware. Every method, with our EIN and mailing address.";
+  `How to give to Patchwork Labs, a 501(c)(3) nonprofit: ${DONATE_CARD_URL ? "card, " : ""}bank transfer, check, donor-advised fund, employer match, stock, bequest or hardware. Every method, with our EIN and mailing address.`;
 
 // Page-level openGraph/twitter replace the layout's objects wholesale, so the
 // shared image and site fields are repeated here.
@@ -79,7 +80,31 @@ type Method = {
   body: React.ReactNode;
 };
 
+const cardMethod: Method[] = DONATE_CARD_URL
+  ? [
+      {
+        id: "card",
+        name: "Card, Apple Pay or Google Pay",
+        body: (
+          <>
+            <p>
+              Give any amount on our{" "}
+              <a href={DONATE_CARD_URL} className={linkClass}>
+                secure Stripe page
+              </a>
+              . We email you a receipt and a letter for your tax records right
+              away. Stripe keeps a small
+              fee from each card gift, so for large gifts a bank transfer or a
+              check gets more of your money to us.
+            </p>
+          </>
+        ),
+      },
+    ]
+  : [];
+
 const methods: Method[] = [
+  ...cardMethod,
   {
     id: "bank-transfer",
     name: "Bank transfer (ACH or wire)",
@@ -214,6 +239,22 @@ export default function Donate() {
           </a>
           .
         </p>
+        {DONATE_CARD_URL && (
+          <div className="mt-8 flex flex-wrap gap-4">
+            <a
+              href={DONATE_CARD_URL}
+              className="stitch bg-grape px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
+            >
+              Give by card →
+            </a>
+            <a
+              href="#ways-to-give"
+              className="stitch px-5 py-2.5 font-medium text-ink transition-transform hover:-translate-y-0.5"
+            >
+              Other ways to give
+            </a>
+          </div>
+        )}
       </section>
 
       {/* What a gift does */}
@@ -236,7 +277,7 @@ export default function Donate() {
       </section>
 
       {/* Ways to give */}
-      <section className="py-8">
+      <section id="ways-to-give" className="scroll-mt-8 py-8">
         <h2 className="font-display text-3xl font-bold">Ways to give</h2>
         <nav
           aria-label="Ways to give"
