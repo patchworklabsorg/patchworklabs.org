@@ -74,6 +74,10 @@ const HANDLED = new Set([
 // no letter_sent_at, may be a letter that went out: a person checks it.
 const CLAIM_LIMIT_MS = 23 * 60 * 60 * 1000;
 
+// Stripe PaymentIntent ids. The id from the event goes into an API URL, so
+// anything else is refused, even though the event body is signed.
+const INTENT_ID = /^pi_[A-Za-z0-9]{8,64}$/;
+
 class PermanentFailure extends Error {}
 
 function env(name: string): string {
@@ -107,7 +111,7 @@ async function tagIntent(id: string, fields: Record<string, string>) {
   let lastError: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
-      await stripe(`/v1/payment_intents/${id}`, form);
+      await stripe(`/v1/payment_intents/${encodeURIComponent(id)}`, form);
       return;
     } catch (error) {
       lastError = error;
@@ -247,14 +251,15 @@ export async function POST(request: Request) {
     console.info(`stripe webhook: ${session.id} is not a donation, skipped`);
     return Response.json({ ignored: "not a donation" });
   }
-  if (!session.payment_intent) {
-    console.error(`stripe webhook: donation ${session.id} has no PaymentIntent`);
+  const intentId = session.payment_intent;
+  if (!intentId || !INTENT_ID.test(intentId)) {
+    console.error(`stripe webhook: donation ${session.id} has no valid PaymentIntent id`);
     return Response.json({ ignored: "no payment intent" });
   }
 
   try {
     const intent = await stripe<PaymentIntent>(
-      `/v1/payment_intents/${session.payment_intent}`,
+      `/v1/payment_intents/${encodeURIComponent(intentId)}`,
     );
     const meta = intent.metadata;
     if (meta.letter_sent_at || meta.letter_needed) {
@@ -267,7 +272,7 @@ export async function POST(request: Request) {
     if (Number.isFinite(claimedAt) && Date.now() - claimedAt > CLAIM_LIMIT_MS) {
       // An old claim and no letter_sent_at: the email may have gone out, and
       // Resend no longer remembers it. Do not risk a second letter.
-      await tagIntent(intent.id, {
+      await tagIntent(intentId, {
         ...base,
         letter_needed: "claimed over a day ago and not confirmed: check Resend",
       });
@@ -288,7 +293,7 @@ export async function POST(request: Request) {
     else if (currency !== "usd") reason = `currency ${currency || "unknown"}`;
     else if (amountCents <= 0) reason = "amount is zero";
     if (reason) {
-      await tagIntent(intent.id, { ...base, letter_needed: reason });
+      await tagIntent(intentId, { ...base, letter_needed: reason });
       return Response.json({ letter: "needs a person", reason });
     }
 
@@ -308,7 +313,7 @@ export async function POST(request: Request) {
     const pdf = await buildGiftLetter(gift);
     env("RESEND_API_KEY");
     if (!meta.letter_claimed_at) {
-      await tagIntent(intent.id, { ...base, letter_claimed_at: new Date().toISOString() });
+      await tagIntent(intentId, { ...base, letter_claimed_at: new Date().toISOString() });
     }
 
     try {
@@ -316,7 +321,7 @@ export async function POST(request: Request) {
     } catch (error) {
       if (error instanceof PermanentFailure) {
         console.error("stripe webhook: gift letter cannot be sent", error);
-        await tagIntent(intent.id, {
+        await tagIntent(intentId, {
           ...base,
           letter_needed: error.message.slice(0, 450),
         });
@@ -325,7 +330,7 @@ export async function POST(request: Request) {
       throw error;
     }
 
-    await tagIntent(intent.id, { ...base, letter_sent_at: new Date().toISOString() });
+    await tagIntent(intentId, { ...base, letter_sent_at: new Date().toISOString() });
     return Response.json({ letter: "sent" });
   } catch (error) {
     // A 500 makes Stripe retry the event with backoff for up to three days.
