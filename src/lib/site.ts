@@ -21,6 +21,10 @@ export const DONOR_CONTACTS = [
   },
 ] as const;
 export const DONATE_PATH = "/donate";
+// The Stripe Payment Link for card gifts (Patchwork Labs account, donor picks
+// the amount, redirects to /donate/thanks). While this is null, the donate page
+// hides the card button and the card section.
+export const DONATE_CARD_URL: string | null = null;
 
 // The organization exactly as the IRS lists it. Donor-advised funds, checks
 // and bequests must use this name, EIN and address.
