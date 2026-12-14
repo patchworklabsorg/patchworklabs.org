@@ -56,6 +56,38 @@ export function formatDate(date: Date): string {
   }).format(date);
 }
 
+// Donor text comes from Checkout. Drop control characters and cap the length
+// so a value cannot break the layout or the email.
+export function cleanText(text: string, max: number): string {
+  const clean = text.replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
+  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+}
+
+// Shortens one line with an ellipsis until it fits the width.
+function fit(text: string, font: PDFFont, size: number, width: number): string {
+  if (font.widthOfTextAtSize(text, size) <= width) return text;
+  let cut = text;
+  while (cut.length > 1 && font.widthOfTextAtSize(`${cut}…`, size) > width) {
+    cut = cut.slice(0, -1);
+  }
+  return `${cut.trimEnd()}…`;
+}
+
+async function embedSignature(doc: PDFDocument) {
+  // The signature image is a base64 PNG in an env var, never in this public
+  // repo. Without it, or if it does not load, the letter ends with the typed
+  // name only.
+  const value = process.env.DONATION_LETTER_SIGNATURE_PNG?.trim();
+  if (!value) return null;
+  try {
+    const base64 = value.replace(/^data:[^,]*,/, "");
+    return await doc.embedPng(Buffer.from(base64, "base64"));
+  } catch (error) {
+    console.error("gift letter: DONATION_LETTER_SIGNATURE_PNG is not a valid PNG", error);
+    return null;
+  }
+}
+
 export function letterFilename(gift: Gift): string {
   const day = new Intl.DateTimeFormat("en-CA", {
     timeZone: "America/New_York",
@@ -99,8 +131,13 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
     ),
   );
 
-  const doc = await PDFDocument.create();
+  // Fixed dates keep the PDF the same on a retried event.
+  const doc = await PDFDocument.create({ updateMetadata: false });
   doc.registerFontkit(fontkit);
+  doc.setCreationDate(gift.receivedAt);
+  doc.setModificationDate(gift.receivedAt);
+  doc.setProducer(LEGAL_NAME);
+  doc.setCreator(LEGAL_NAME);
   doc.setTitle(`Gift acknowledgment, ${LEGAL_NAME}`);
   doc.setAuthor(LEGAL_NAME);
   doc.setSubject(`Acknowledgment of a gift received ${formatDate(gift.receivedAt)}`);
@@ -109,12 +146,7 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
   const medium = await doc.embedFont(mediumBytes, { subset: true });
   const semiBold = await doc.embedFont(semiBoldBytes, { subset: true });
   const logo = await doc.embedPng(logoBytes);
-  // The signature image is a base64 PNG in an env var, never in this public
-  // repo. Without it the letter ends with the typed name only.
-  const signatureBase64 = process.env.DONATION_LETTER_SIGNATURE_PNG;
-  const signature = signatureBase64
-    ? await doc.embedPng(Buffer.from(signatureBase64, "base64"))
-    : null;
+  const signature = await embedSignature(doc);
 
   const page = doc.addPage([PAGE.width, PAGE.height]);
   const left = PAGE.margin;
@@ -180,7 +212,7 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
   const leading = 15.5;
   let y = stripeY - 40;
   const line = (text: string, font = regular, color = COLORS.ink, size = body) => {
-    page.drawText(text, { x: left, y, size, font, color });
+    page.drawText(fit(text, font, size, width), { x: left, y, size, font, color });
     y -= leading;
   };
   const paragraph = (text: string) => {
@@ -191,7 +223,7 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
   const amount = formatAmount(gift.amountCents, gift.currency);
   const date = formatDate(gift.receivedAt);
 
-  line(formatDate(new Date()));
+  line(date);
   y -= leading;
   line(gift.donorName, medium);
   for (const row of gift.addressLines) line(row, regular, COLORS.inkSoft);
@@ -234,7 +266,13 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
   rows.forEach(([label, value], i) => {
     const rowY = boxTop - 20 - i * rowHeight;
     page.drawText(label, { x: left + 14, y: rowY, size: 9, font: medium, color: COLORS.inkSoft });
-    page.drawText(value, { x: left + 170, y: rowY, size: 9, font: regular, color: COLORS.ink });
+    page.drawText(fit(value, regular, 9, width - 184), {
+      x: left + 170,
+      y: rowY,
+      size: 9,
+      font: regular,
+      color: COLORS.ink,
+    });
   });
   y = boxTop - boxHeight - 30;
 

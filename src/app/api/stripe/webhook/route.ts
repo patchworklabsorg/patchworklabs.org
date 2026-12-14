@@ -1,5 +1,6 @@
 import {
   buildGiftLetter,
+  cleanText,
   formatAmount,
   letterFilename,
   type Gift,
@@ -8,9 +9,14 @@ import { DONATE_EMAIL, DONATION_PAYMENT_LINK_ID, LEGAL_NAME, EIN } from "@/lib/s
 import { verifyStripeSignature } from "@/lib/stripe-webhook";
 
 // Stripe calls this after each Checkout payment. For a gift made through the
-// donate Payment Link it emails the donor a PDF acknowledgment letter, then
-// marks the PaymentIntent with metadata (type=donation, letter_sent_at) so a
-// retried event never sends a second letter.
+// donate Payment Link it emails the donor a PDF acknowledgment letter and tags
+// the PaymentIntent metadata, so every gift is marked type=donation.
+//
+// The PaymentIntent metadata is the record of the letter:
+//   letter_claimed_at  set just before the send
+//   letter_sent_at     set after Resend accepted the email
+//   letter_needed      set with a reason when someone must send the letter by
+//                      hand (search for it in the Stripe dashboard)
 //
 // Environment (set in Vercel, never in the repo):
 //   STRIPE_WEBHOOK_SECRET  signing secret of the Stripe webhook endpoint (whsec_...)
@@ -33,7 +39,12 @@ type CheckoutSession = {
   metadata: Record<string, string> | null;
   amount_total: number | null;
   currency: string | null;
-  created: number;
+  // Set when Adaptive Pricing showed the donor another currency. The source
+  // fields are the amount we settle in, which the letter must state.
+  currency_conversion?: {
+    amount_total: number;
+    source_currency: string;
+  } | null;
   customer_details: {
     email: string | null;
     name: string | null;
@@ -59,6 +70,12 @@ const HANDLED = new Set([
   "checkout.session.async_payment_succeeded",
 ]);
 
+// Resend keeps an idempotency key for 24 hours. A claim older than this, with
+// no letter_sent_at, may be a letter that went out: a person checks it.
+const CLAIM_LIMIT_MS = 23 * 60 * 60 * 1000;
+
+class PermanentFailure extends Error {}
+
 function env(name: string): string {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set`);
@@ -78,6 +95,26 @@ async function stripe<T>(path: string, form?: URLSearchParams): Promise<T> {
     throw new Error(`Stripe ${path} answered ${response.status}`);
   }
   return response.json() as Promise<T>;
+}
+
+async function tagIntent(id: string, fields: Record<string, string>) {
+  const form = new URLSearchParams();
+  for (const [key, value] of Object.entries(fields)) {
+    form.set(`metadata[${key}]`, value);
+  }
+  // After a sent letter this write must land, so try it a few times here
+  // instead of failing the event and depending on a later retry.
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      await stripe(`/v1/payment_intents/${id}`, form);
+      return;
+    } catch (error) {
+      lastError = error;
+      await new Promise((resolve) => setTimeout(resolve, 500 * (attempt + 1)));
+    }
+  }
+  throw lastError;
 }
 
 function isDonation(session: CheckoutSession): boolean {
@@ -102,7 +139,9 @@ function addressLines(
     address.line2,
     cityLine,
     address.country && address.country !== "US" ? address.country : null,
-  ].filter((line): line is string => Boolean(line));
+  ]
+    .map((line) => cleanText(line ?? "", 120))
+    .filter(Boolean);
 }
 
 function escapeHtml(text: string): string {
@@ -113,6 +152,8 @@ function escapeHtml(text: string): string {
     .replace(/"/g, "&quot;");
 }
 
+// Returns "sent" when Resend accepted the email now or on an earlier delivery
+// of this event (same idempotency key).
 async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
   const amount = formatAmount(gift.amountCents, gift.currency);
   const paragraphs = [
@@ -128,7 +169,7 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
     headers: {
       Authorization: `Bearer ${env("RESEND_API_KEY")}`,
       "Content-Type": "application/json",
-      // Resend drops a second send with the same key for 24 hours.
+      // Resend sends one email per key for 24 hours.
       "Idempotency-Key": `donation-letter/${gift.reference}`,
     },
     body: JSON.stringify({
@@ -150,9 +191,24 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
       ],
     }),
   });
-  if (!response.ok) {
-    throw new Error(`Resend answered ${response.status}: ${await response.text()}`);
+  if (response.ok) return;
+
+  const detail = await response.text();
+  if (response.status === 409) {
+    // invalid_idempotent_request: an earlier delivery already sent this letter
+    // (the retry body differs, so Resend refuses it). That counts as sent.
+    // concurrent_idempotent_requests: another delivery is sending it now, so
+    // fail and let Stripe retry; the retry then sees one of the other cases.
+    if (detail.includes("concurrent")) {
+      throw new Error(`Resend: another delivery is sending: ${detail}`);
+    }
+    return;
   }
+  if (response.status === 429 || response.status >= 500) {
+    throw new Error(`Resend answered ${response.status}: ${detail}`);
+  }
+  // Any other 4xx will fail the same way on every retry.
+  throw new PermanentFailure(`Resend answered ${response.status}: ${detail}`);
 }
 
 export async function POST(request: Request) {
@@ -170,6 +226,8 @@ export async function POST(request: Request) {
 
   const event = JSON.parse(payload) as {
     type: string;
+    // When the payment succeeded, which is the date the letter must state.
+    created: number;
     data: { object: CheckoutSession };
   };
   if (!HANDLED.has(event.type)) return Response.json({ ignored: event.type });
@@ -177,43 +235,88 @@ export async function POST(request: Request) {
   const session = event.data.object;
   // A delayed payment method finishes later with async_payment_succeeded.
   if (session.payment_status !== "paid") return Response.json({ pending: true });
-  if (!isDonation(session) || !session.payment_intent) {
+  if (!isDonation(session)) {
+    console.info(`stripe webhook: ${session.id} is not a donation, skipped`);
     return Response.json({ ignored: "not a donation" });
+  }
+  if (!session.payment_intent) {
+    console.error(`stripe webhook: donation ${session.id} has no PaymentIntent`);
+    return Response.json({ ignored: "no payment intent" });
   }
 
   try {
     const intent = await stripe<PaymentIntent>(
       `/v1/payment_intents/${session.payment_intent}`,
     );
-    if (intent.metadata.letter_sent_at) {
-      return Response.json({ letter: "already sent" });
+    const meta = intent.metadata;
+    if (meta.letter_sent_at || meta.letter_needed) {
+      return Response.json({ letter: "already handled" });
+    }
+
+    const base = { type: "donation", checkout_session: session.id };
+
+    const claimedAt = meta.letter_claimed_at ? Date.parse(meta.letter_claimed_at) : NaN;
+    if (Number.isFinite(claimedAt) && Date.now() - claimedAt > CLAIM_LIMIT_MS) {
+      // An old claim and no letter_sent_at: the email may have gone out, and
+      // Resend no longer remembers it. Do not risk a second letter.
+      await tagIntent(intent.id, {
+        ...base,
+        letter_needed: "claimed over a day ago and not confirmed: check Resend",
+      });
+      return Response.json({ letter: "needs a person" });
     }
 
     const details = session.customer_details;
-    const metadata = new URLSearchParams({
-      "metadata[type]": "donation",
-      "metadata[checkout_session]": session.id,
-    });
+    const amountCents =
+      session.currency_conversion?.amount_total ?? session.amount_total ?? 0;
+    const currency = (
+      session.currency_conversion?.source_currency ??
+      session.currency ??
+      ""
+    ).toLowerCase();
 
-    if (details?.email && session.amount_total !== null) {
-      const gift: Gift = {
-        donorName:
-          details.individual_name?.trim() || details.name?.trim() || "Friend of Patchwork Labs",
-        addressLines: addressLines(details.address),
-        amountCents: session.amount_total,
-        currency: session.currency ?? "usd",
-        receivedAt: new Date(session.created * 1000),
-        reference: intent.id,
-      };
-      await sendLetter(details.email, gift, await buildGiftLetter(gift));
-      metadata.set("metadata[letter_sent_at]", new Date().toISOString());
-    } else {
-      // No email to send to: tag the gift so someone can send the letter by hand.
-      metadata.set("metadata[letter_needed]", "no donor email");
+    let reason: string | null = null;
+    if (!details?.email) reason = "no donor email";
+    else if (currency !== "usd") reason = `currency ${currency || "unknown"}`;
+    else if (amountCents <= 0) reason = "amount is zero";
+    if (reason) {
+      await tagIntent(intent.id, { ...base, letter_needed: reason });
+      return Response.json({ letter: "needs a person", reason });
     }
 
-    await stripe(`/v1/payment_intents/${intent.id}`, metadata);
-    return Response.json({ letter: metadata.has("metadata[letter_sent_at]") });
+    const gift: Gift = {
+      donorName:
+        cleanText(details?.individual_name ?? "", 100) ||
+        cleanText(details?.name ?? "", 100) ||
+        "Friend of Patchwork Labs",
+      addressLines: addressLines(details?.address ?? null),
+      amountCents,
+      currency,
+      receivedAt: new Date(event.created * 1000),
+      reference: intent.id,
+    };
+
+    if (!meta.letter_claimed_at) {
+      await tagIntent(intent.id, { ...base, letter_claimed_at: new Date().toISOString() });
+    }
+
+    try {
+      const pdf = await buildGiftLetter(gift);
+      await sendLetter(details!.email!, gift, pdf);
+    } catch (error) {
+      if (error instanceof PermanentFailure) {
+        console.error("stripe webhook: gift letter cannot be sent", error);
+        await tagIntent(intent.id, {
+          ...base,
+          letter_needed: error.message.slice(0, 450),
+        });
+        return Response.json({ letter: "needs a person" });
+      }
+      throw error;
+    }
+
+    await tagIntent(intent.id, { ...base, letter_sent_at: new Date().toISOString() });
+    return Response.json({ letter: "sent" });
   } catch (error) {
     // A 500 makes Stripe retry the event with backoff for up to three days.
     console.error("stripe webhook: gift letter failed", error);

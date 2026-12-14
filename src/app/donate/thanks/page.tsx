@@ -21,8 +21,8 @@ export default function DonateThanks() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-ink-soft">
           Your gift helps makers get the compute, hardware and help they need to
-          finish what they start. We have emailed you a receipt and a letter
-          for your tax records. {LEGAL_NAME} is a 501(c)(3) nonprofit, EIN{" "}
+          finish what they start. Stripe emails you a receipt, and we email
+          you a letter for your tax records within a few minutes. {LEGAL_NAME} is a 501(c)(3) nonprofit, EIN{" "}
           {EIN}.
         </p>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
