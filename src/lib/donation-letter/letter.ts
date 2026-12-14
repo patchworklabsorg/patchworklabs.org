@@ -60,17 +60,19 @@ export function formatDate(date: Date): string {
 // so a value cannot break the layout or the email.
 export function cleanText(text: string, max: number): string {
   const clean = text.replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
-  return clean.length > max ? `${clean.slice(0, max - 1).trimEnd()}…` : clean;
+  // Count code points, so a cut never splits an emoji in two.
+  const chars = Array.from(clean);
+  return chars.length > max ? `${chars.slice(0, max - 1).join("").trimEnd()}…` : clean;
 }
 
 // Shortens one line with an ellipsis until it fits the width.
 function fit(text: string, font: PDFFont, size: number, width: number): string {
   if (font.widthOfTextAtSize(text, size) <= width) return text;
-  let cut = text;
-  while (cut.length > 1 && font.widthOfTextAtSize(`${cut}…`, size) > width) {
-    cut = cut.slice(0, -1);
+  const chars = Array.from(text);
+  while (chars.length > 1 && font.widthOfTextAtSize(`${chars.join("")}…`, size) > width) {
+    chars.pop();
   }
-  return `${cut.trimEnd()}…`;
+  return `${chars.join("").trimEnd()}…`;
 }
 
 async function embedSignature(doc: PDFDocument) {
@@ -131,7 +133,8 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
     ),
   );
 
-  // Fixed dates keep the PDF the same on a retried event.
+  // Fixed dates keep the PDF the same on a retried event (pdf-lib seeds its
+  // font subset names, so they do not change between runs either).
   const doc = await PDFDocument.create({ updateMetadata: false });
   doc.registerFontkit(fontkit);
   doc.setCreationDate(gift.receivedAt);
@@ -248,7 +251,7 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
     ["Donor", gift.donorName],
     ["Amount", amount],
     ["Date received", date],
-    ["Method", "Card, through Stripe"],
+    ["Method", "Online, through Stripe"],
     ["Reference", gift.reference],
     ["Goods or services provided", "None"],
   ];

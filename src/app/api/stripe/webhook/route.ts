@@ -166,6 +166,8 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
 
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
+    // A hung request becomes a normal retry instead of a killed function.
+    signal: AbortSignal.timeout(15_000),
     headers: {
       Authorization: `Bearer ${env("RESEND_API_KEY")}`,
       "Content-Type": "application/json",
@@ -193,21 +195,27 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
   });
   if (response.ok) return;
 
+  // The same event builds the same PDF, so a retry of a letter Resend already
+  // accepted gets the cached 200 above.
   const detail = await response.text();
-  if (response.status === 409) {
-    // invalid_idempotent_request: an earlier delivery already sent this letter
-    // (the retry body differs, so Resend refuses it). That counts as sent.
-    // concurrent_idempotent_requests: another delivery is sending it now, so
-    // fail and let Stripe retry; the retry then sees one of the other cases.
-    if (detail.includes("concurrent")) {
-      throw new Error(`Resend: another delivery is sending: ${detail}`);
-    }
-    return;
+  let name = "";
+  try {
+    name = String((JSON.parse(detail) as { name?: unknown }).name ?? "");
+  } catch {
+    // Not JSON: keep the status code only.
   }
-  if (response.status === 429 || response.status >= 500) {
+  if (response.status === 409 && name === "invalid_idempotent_request") {
+    // The request changed between attempts (a deploy or an env change), so we
+    // cannot tell whether the first attempt sent the email.
+    throw new PermanentFailure("request changed between attempts: check Resend");
+  }
+  // 401 and 403 are a key or domain fault that a config fix repairs, and 409
+  // concurrent_idempotent_requests means another delivery is sending now:
+  // fail, so Stripe retries later.
+  if ([401, 403, 408, 409, 429].includes(response.status) || response.status >= 500) {
     throw new Error(`Resend answered ${response.status}: ${detail}`);
   }
-  // Any other 4xx will fail the same way on every retry.
+  // Any other 4xx is about this letter and fails the same way on every retry.
   throw new PermanentFailure(`Resend answered ${response.status}: ${detail}`);
 }
 
@@ -267,13 +275,13 @@ export async function POST(request: Request) {
     }
 
     const details = session.customer_details;
-    const amountCents =
-      session.currency_conversion?.amount_total ?? session.amount_total ?? 0;
+    const conversion = session.currency_conversion;
+    const amountCents = conversion
+      ? conversion.amount_total
+      : (session.amount_total ?? 0);
     const currency = (
-      session.currency_conversion?.source_currency ??
-      session.currency ??
-      ""
-    ).toLowerCase();
+      conversion ? conversion.source_currency : session.currency
+    )?.toLowerCase() ?? "";
 
     let reason: string | null = null;
     if (!details?.email) reason = "no donor email";
@@ -296,12 +304,14 @@ export async function POST(request: Request) {
       reference: intent.id,
     };
 
+    // Build first, so the claim covers only the send itself.
+    const pdf = await buildGiftLetter(gift);
+    env("RESEND_API_KEY");
     if (!meta.letter_claimed_at) {
       await tagIntent(intent.id, { ...base, letter_claimed_at: new Date().toISOString() });
     }
 
     try {
-      const pdf = await buildGiftLetter(gift);
       await sendLetter(details!.email!, gift, pdf);
     } catch (error) {
       if (error instanceof PermanentFailure) {
