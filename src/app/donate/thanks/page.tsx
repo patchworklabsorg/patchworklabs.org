@@ -21,11 +21,12 @@ export default function DonateThanks() {
         </h1>
         <p className="mt-6 max-w-2xl text-lg text-ink-soft">
           Your gift helps makers get the compute, hardware and help they need to
-          finish what they start. Stripe has emailed you a receipt. Keep it for
-          your tax records: {LEGAL_NAME} is a 501(c)(3) nonprofit, EIN {EIN}.
+          finish what they start. We have emailed you a receipt and a letter
+          for your tax records. {LEGAL_NAME} is a 501(c)(3) nonprofit, EIN{" "}
+          {EIN}.
         </p>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
-          No receipt, or a question about your gift? Email{" "}
+          No letter after an hour, or a question about your gift? Email{" "}
           <a
             href={`mailto:${DONATE_EMAIL}?subject=${encodeURIComponent("My card gift")}`}
             className="font-medium text-grape hover:underline"

@@ -92,7 +92,8 @@ const cardMethod: Method[] = DONATE_CARD_URL
               <a href={DONATE_CARD_URL} className={linkClass}>
                 secure Stripe page
               </a>
-              . Stripe emails you a receipt right away. Stripe keeps a small
+              . We email you a receipt and a letter for your tax records right
+              away. Stripe keeps a small
               fee from each card gift, so for large gifts a bank transfer or a
               check gets more of your money to us.
             </p>
