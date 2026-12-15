@@ -21,7 +21,9 @@ export const DONOR_CONTACTS = [
   },
 ] as const;
 // A Google Group that gets a blind copy of every gift letter, with the PDF.
-// The group archive is the searchable record of all letters sent.
+// The group archive is the searchable record of all letters sent. It holds
+// donor PII (name, email, postal address, amount): keep it to Jasper and
+// Kieran, with conversations visible to members only.
 export const GIFT_LETTER_ARCHIVE_EMAIL = "receiptsPWL@patchworklabs.org";
 export const DONATE_PATH = "/donate";
 // The Stripe Payment Link for card gifts (Patchwork Labs account, donor picks
