@@ -5,7 +5,13 @@ import {
   letterFilename,
   type Gift,
 } from "@/lib/donation-letter/letter";
-import { DONATE_EMAIL, DONATION_PAYMENT_LINK_ID, LEGAL_NAME, EIN } from "@/lib/site";
+import {
+  DONATE_EMAIL,
+  DONATION_PAYMENT_LINK_ID,
+  EIN,
+  GIFT_LETTER_ARCHIVE_EMAIL,
+  LEGAL_NAME,
+} from "@/lib/site";
 import { verifyStripeSignature } from "@/lib/stripe-webhook";
 
 // Stripe calls this after each Checkout payment. For a gift made through the
@@ -183,6 +189,9 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
         process.env.DONATION_LETTER_FROM ??
         "Patchwork Labs <donations@patchworklabs.org>",
       to: [email],
+      // The archive group keeps a copy of each letter. Blind, so the donor
+      // does not see the address.
+      bcc: [GIFT_LETTER_ARCHIVE_EMAIL],
       reply_to: DONATE_EMAIL,
       subject: `Thank you for your gift to ${LEGAL_NAME}`,
       text: paragraphs.join("\n\n"),

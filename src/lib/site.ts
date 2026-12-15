@@ -20,6 +20,9 @@ export const DONOR_CONTACTS = [
     email: "kieran@patchworklabs.org",
   },
 ] as const;
+// A Google Group that gets a blind copy of every gift letter, with the PDF.
+// The group archive is the searchable record of all letters sent.
+export const GIFT_LETTER_ARCHIVE_EMAIL = "receipts@patchworklabs.org";
 export const DONATE_PATH = "/donate";
 // The Stripe Payment Link for card gifts (Patchwork Labs account, donor picks
 // the amount, redirects to /donate/thanks). While this is null, the donate page
