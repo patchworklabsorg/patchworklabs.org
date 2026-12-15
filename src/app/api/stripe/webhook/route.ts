@@ -11,6 +11,7 @@ import {
   EIN,
   GIFT_LETTER_ARCHIVE_EMAIL,
   LEGAL_NAME,
+  SLACK_URL,
 } from "@/lib/site";
 import { verifyStripeSignature } from "@/lib/stripe-webhook";
 
@@ -168,10 +169,11 @@ async function sendLetter(email: string, gift: Gift, pdf: Uint8Array) {
   const amount = formatAmount(gift.amountCents, gift.currency);
   const paragraphs = [
     `Hi ${gift.donorName},`,
-    `Thank you for your gift of ${amount} to ${LEGAL_NAME}. Your letter for your tax records is attached.`,
-    `${LEGAL_NAME} is a 501(c)(3) nonprofit, EIN ${EIN}. No goods or services were provided in exchange for your gift.`,
-    `If you have a question about your gift, reply to this email.`,
-    `Jasper Mayone\n${LEGAL_NAME}`,
+    `Thank you so much for your gift of ${amount} to ${LEGAL_NAME}! It really means a lot to us.`,
+    `Your gift goes straight to the people building things here. It pays for compute for Project Ganymede, so students and independent researchers can run projects they could not afford to run on their own. Our first Ganymede project needed about $20 of compute, so even a small gift can get someone unstuck. It also funds hardware grants, so members can finish what they started.`,
+    `Your letter for your tax records is attached. ${LEGAL_NAME} is a 501(c)(3) nonprofit, EIN ${EIN}, and no goods or services were provided in exchange for your gift.`,
+    `If you want to see what you're supporting, come say hi in our Slack at ${SLACK_URL}. And if you have a question about your gift, just reply to this email. It comes straight to me.`,
+    `Thanks again,\nJasper Mayone\nFounder, ${LEGAL_NAME}`,
   ];
 
   const response = await fetch("https://api.resend.com/emails", {
