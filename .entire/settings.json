@@ -20,8 +20,9 @@
       "address": true,
       "custom_patterns": {
         "ssn": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
-        "birthday": "(?i)(?:birth_?day|birth_?date|date[ _]of[ _]birth|dob)\\W{1,12}(?:\\w{3},? )?\\d{1,4}[-/ ]\\w{1,3}[-/ ]\\d{1,4}"
+        "birthday": "(?i)(?:birth_?day|birth_?date|date[ _]?of[ _]?birth|dob)\\W{1,12}(?:\\w{3,9},? )?(?:\\d{1,4}[-/ ]\\w{1,9}[-/ ]\\d{1,4}|[a-z]{3,9}\\.? \\d{1,2}(?:st|nd|rd|th)?,? \\d{4})"
       }
     }
-  }
+  },
+  "disable_session_intent": true
 }
