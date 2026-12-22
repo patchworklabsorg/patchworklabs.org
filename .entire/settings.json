@@ -17,7 +17,11 @@
       "enabled": true,
       "email": true,
       "phone": true,
-      "address": true
+      "address": true,
+      "custom_patterns": {
+        "ssn": "\\b\\d{3}-\\d{2}-\\d{4}\\b",
+        "birthday": "(?i)(?:birth_?day|birth_?date|date[ _]of[ _]birth|dob)\\W{1,12}(?:\\w{3},? )?\\d{1,4}[-/ ]\\w{1,3}[-/ ]\\d{1,4}"
+      }
     }
   }
 }
