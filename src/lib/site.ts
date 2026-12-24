@@ -2,6 +2,12 @@
 // Joining the Slack goes through Weave, our account system: this address
 // redirects to the onboarding page, which walks people through each step.
 export const SLACK_URL = "https://slack.patchworklabs.org";
+// The same address for a link on this site. Weave keeps the UTM values with the
+// account, so we can see which link brought someone. The site itself tracks
+// nothing. `placement` names the link, for example "nav".
+export function slackUrl(placement: string) {
+  return `${SLACK_URL}/?utm_source=patchworklabs.org&utm_medium=website&utm_content=${placement}`;
+}
 export const CONTACT_EMAIL = "team@patchworklabs.org";
 // Questions about personal data, takeout and deletion (the data page and the privacy policy).
 export const PRIVACY_EMAIL = "privacy@patchworklabs.org";

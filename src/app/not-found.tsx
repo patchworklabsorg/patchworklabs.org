@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
-import { SLACK_URL } from "@/lib/site";
+import { slackUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -40,7 +40,7 @@ export default function NotFound() {
               Back to the homepage
             </Link>
             <a
-              href={SLACK_URL}
+              href={slackUrl("not-found")}
               className="stitch px-5 py-2.5 font-medium text-ink transition-transform hover:-translate-y-0.5"
             >
               Tell us what broke

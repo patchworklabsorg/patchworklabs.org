@@ -5,7 +5,7 @@ import {
   DONATE_EMAIL,
   DONATE_PATH,
   EIN,
-  SLACK_URL,
+  slackUrl,
 } from "@/lib/site";
 
 export default function Footer() {
@@ -74,7 +74,7 @@ export default function Footer() {
           <Link href="/imprint" className="hover:text-grape hover:underline">
             Imprint
           </Link>
-          <a href={SLACK_URL} className="hover:text-grape hover:underline">
+          <a href={slackUrl("footer")} className="hover:text-grape hover:underline">
             Slack community
           </a>
         </nav>

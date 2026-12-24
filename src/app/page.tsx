@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Link } from "next-view-transitions";
-import { SLACK_URL } from "@/lib/site";
+import { slackUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -26,7 +26,7 @@ export default function Home() {
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
-              href={SLACK_URL}
+              href={slackUrl("home-hero")}
               className="stitch bg-grape px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
             >
               Join the Slack →
@@ -104,7 +104,7 @@ export default function Home() {
           place to not build it alone.
         </p>
         <a
-          href={SLACK_URL}
+          href={slackUrl("home-community")}
           className="stitch mt-6 inline-block bg-teal px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
         >
           Join our Slack →

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { Link } from "next-view-transitions";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
-import { DONATE_PATH, SLACK_URL } from "@/lib/site";
+import { DONATE_PATH, slackUrl } from "@/lib/site";
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
@@ -41,7 +41,7 @@ export default function Nav() {
             Donate
           </Link>
           <a
-            href={SLACK_URL}
+            href={slackUrl("nav")}
             className="stitch bg-grape-soft px-3 py-1.5 text-ink transition-colors hover:bg-grape hover:text-paper"
           >
             Join the Slack
@@ -88,7 +88,7 @@ export default function Nav() {
             Donate
           </Link>
           <a
-            href={SLACK_URL}
+            href={slackUrl("nav-mobile")}
             onClick={close}
             className="stitch bg-grape-soft px-3 py-1.5 text-center text-ink transition-colors hover:bg-grape hover:text-paper"
           >
