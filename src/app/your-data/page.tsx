@@ -9,7 +9,7 @@ import {
   PRIVACY_EMAIL,
   DATA_PAGE_PATH,
   SITE_URL,
-  SLACK_URL,
+  slackUrl,
 } from "@/lib/site";
 
 // Public, plain-English version of how Weave handles ID checks and personal
@@ -186,7 +186,7 @@ export default function YourData() {
             <p className="mt-2 text-ink-soft">
               You can{" "}
               <a
-                href={SLACK_URL}
+                href={slackUrl("your-data")}
                 className="font-medium text-grape hover:underline"
               >
                 join the Slack

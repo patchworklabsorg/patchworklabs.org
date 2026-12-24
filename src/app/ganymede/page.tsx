@@ -4,7 +4,7 @@ import {
   DATA_PAGE_PATH,
   GANYMEDE_EMAIL,
   SITE_URL,
-  SLACK_URL,
+  slackUrl,
 } from "@/lib/site";
 
 const description =
@@ -389,7 +389,7 @@ export default function Ganymede() {
               .
             </p>
             <a
-              href={SLACK_URL}
+              href={slackUrl("ganymede")}
               className="stitch mt-5 inline-block bg-grape px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
             >
               Join our Slack →

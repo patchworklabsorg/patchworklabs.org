@@ -22,7 +22,7 @@ const collected = [
   },
   {
     title: "Your Weave account",
-    body: "Weave is our sign-in for the Slack and our apps. It keeps your name, email address, birthday and profile, and the groups and apps you use. We ask for your birthday because members must be 13 or older, and members under 18 need consent from a parent or guardian.",
+    body: "Weave is our sign-in for the Slack and our apps. It keeps your name, email address, birthday and profile, and the groups and apps you use. It also keeps which link or app brought you to sign up. We ask for your birthday because members must be 13 or older, and members under 18 need consent from a parent or guardian.",
     className: "bg-orchid-soft patch-tilt-l",
   },
   {
@@ -77,7 +77,7 @@ export default function Privacy() {
           and you can email us any time to see or delete what we have. Here is
           the longer version, in plain English.
         </p>
-        <p className="mt-4 text-sm text-ink-soft">Last updated December 13, 2026.</p>
+        <p className="mt-4 text-sm text-ink-soft">Last updated December 24, 2026.</p>
         <Link
           href={DATA_PAGE_PATH}
           className="patch group mt-8 block max-w-2xl bg-teal-soft p-6 transition-transform hover:-translate-y-0.5"
