@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
+import Bullets from "@/components/bullets";
+import Mail from "@/components/mail";
+import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, DONATE_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Code of Conduct",
   description:
     "The Patchwork Labs code of conduct: how we treat each other in the Slack, on Ganymede infrastructure, and everywhere the community gathers.",
-  alternates: { canonical: "/conduct" },
-};
+  path: "/conduct",
+});
 
 const expectations = [
   {
@@ -54,7 +56,6 @@ export default function Conduct() {
         </p>
       </section>
 
-      {/* Expectations */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">What we expect</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -67,24 +68,13 @@ export default function Conduct() {
         </div>
       </section>
 
-      {/* Unacceptable */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           What we won&rsquo;t tolerate
         </h2>
-        <ul className="mt-6 max-w-2xl space-y-3 text-ink-soft">
-          {unacceptable.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span aria-hidden className="select-none text-grape">
-                ✦
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <Bullets items={unacceptable} />
       </section>
 
-      {/* Scope */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Where this applies</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -94,7 +84,6 @@ export default function Conduct() {
         </p>
       </section>
 
-      {/* Reporting */}
       <section className="py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Reporting a problem</h2>
         <div className="patch mt-8 max-w-2xl bg-orchid-soft p-6 sm:p-8">
@@ -102,19 +91,9 @@ export default function Conduct() {
             If someone makes you uncomfortable or you see behavior that
             breaks this code, tell us, even if you&rsquo;re not sure it
             &ldquo;counts.&rdquo; Email{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <Mail to={CONTACT_EMAIL} />
             , or reach Jasper directly at{" "}
-            <a
-              href={`mailto:${DONATE_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {DONATE_EMAIL}
-            </a>{" "}
+            <Mail to={DONATE_EMAIL} />{" "}
             if the report involves a member of the team. Reports are handled
             confidentially.
           </p>

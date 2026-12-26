@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Team",
   description:
     "The people behind Patchwork Labs: makers, organizers, and volunteers building a home for the next generation of makers.",
-  alternates: { canonical: "/team" },
-};
+  path: "/team",
+});
 
 type TeamMember = {
   name: string;

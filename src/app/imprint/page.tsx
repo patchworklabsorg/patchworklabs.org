@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
+import Mail from "@/components/mail";
+import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, EIN, MAILING_ADDRESS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Imprint",
   description:
     "Legal notice (Impressum) for Patchwork Labs in accordance with § 5 DDG: operator identification, representative, and contact details.",
-  alternates: { canonical: "/imprint" },
-};
+  path: "/imprint",
+});
 
 export default function Imprint() {
   return (
@@ -46,12 +47,7 @@ export default function Imprint() {
         <h2 className="font-display text-3xl font-bold">Contact</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           Email:{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="font-medium text-grape hover:underline"
-          >
-            {CONTACT_EMAIL}
-          </a>
+          <Mail to={CONTACT_EMAIL} />
         </p>
       </section>
 

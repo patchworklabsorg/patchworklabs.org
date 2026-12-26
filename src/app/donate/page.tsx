@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import Mail from "@/components/mail";
+import { pageMetadata } from "@/lib/metadata";
 import {
   DONATE_CARD_URL,
   DONATE_EMAIL,
@@ -8,53 +9,18 @@ import {
   GANYMEDE_EMAIL,
   LEGAL_NAME,
   MAILING_ADDRESS,
-  SITE_URL,
 } from "@/lib/site";
 
 const description =
   `How to give to Patchwork Labs, a 501(c)(3) nonprofit: ${DONATE_CARD_URL ? "card, " : ""}bank transfer, check, donor-advised fund, employer match, stock, bequest or hardware. Every method, with our EIN and mailing address.`;
 
-// Page-level openGraph/twitter replace the layout's objects wholesale, so the
-// shared image and site fields are repeated here.
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Donate",
   description,
-  alternates: { canonical: "/donate" },
-  openGraph: {
-    title: "Donate | Patchwork Labs",
-    description,
-    url: `${SITE_URL}/donate`,
-    siteName: "Patchwork Labs",
-    type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Patchwork Labs: a community of makers, stitched together from around the world.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Donate | Patchwork Labs",
-    description,
-    images: ["/og.png"],
-  },
-};
+  path: "/donate",
+});
 
 const linkClass = "font-medium text-grape hover:underline";
-
-function Mail({ to, subject }: { to: string; subject?: string }) {
-  const href = subject
-    ? `mailto:${to}?subject=${encodeURIComponent(subject)}`
-    : `mailto:${to}`;
-  return (
-    <a href={href} className={linkClass}>
-      {to}
-    </a>
-  );
-}
 
 const uses = [
   {
@@ -86,18 +52,16 @@ const cardMethod: Method[] = DONATE_CARD_URL
         id: "card",
         name: "Card, Apple Pay or Google Pay",
         body: (
-          <>
-            <p>
-              Give any amount on our{" "}
-              <a href={DONATE_CARD_URL} className={linkClass}>
-                secure Stripe page
-              </a>
-              . We email you a receipt and a letter for your tax records right
-              away. Stripe keeps a small
-              fee from each card gift, so for large gifts a bank transfer or a
-              check gets more of your money to us.
-            </p>
-          </>
+          <p>
+            Give any amount on our{" "}
+            <a href={DONATE_CARD_URL} className={linkClass}>
+              secure Stripe page
+            </a>
+            . We email you a receipt and a letter for your tax records right
+            away. Stripe keeps a small
+            fee from each card gift, so for large gifts a bank transfer or a
+            check gets more of your money to us.
+          </p>
         ),
       },
     ]
@@ -109,111 +73,97 @@ const methods: Method[] = [
     id: "bank-transfer",
     name: "Bank transfer (ACH or wire)",
     body: (
-      <>
-        <p>
-          This is the easiest way for us to receive a gift. Email{" "}
-          <Mail to={DONATE_EMAIL} subject="Bank transfer" /> and we will send
-          you our bank details. We never post them on the web, and we never
-          change them by email. Before your first transfer, confirm them on a
-          call with {DONOR_CONTACTS.map((p) => p.name).join(" or ")}. Reach us
-          only through the contact details on this page, never through a phone
-          number or link in an email. If an email tells you our details have
-          changed, don&rsquo;t send money.
-        </p>
-      </>
+      <p>
+        This is the easiest way for us to receive a gift. Email{" "}
+        <Mail to={DONATE_EMAIL} subject="Bank transfer" /> and we will send
+        you our bank details. We never post them on the web, and we never
+        change them by email. Before your first transfer, confirm them on a
+        call with {DONOR_CONTACTS.map((p) => p.name).join(" or ")}. Reach us
+        only through the contact details on this page, never through a phone
+        number or link in an email. If an email tells you our details have
+        changed, don&rsquo;t send money.
+      </p>
     ),
   },
   {
     id: "check",
     name: "Check",
     body: (
-      <>
-        <p>
-          Make the check payable to <strong>{LEGAL_NAME}</strong> and mail it to
-          the address in the{" "}
-          <a href="#details" className={linkClass}>
-            details for your records
-          </a>
-          . To give to one program only, write its name in the memo line, for
-          example &ldquo;Ganymede&rdquo;.
-        </p>
-      </>
+      <p>
+        Make the check payable to <strong>{LEGAL_NAME}</strong> and mail it to
+        the address in the{" "}
+        <a href="#details" className={linkClass}>
+          details for your records
+        </a>
+        . To give to one program only, write its name in the memo line, for
+        example &ldquo;Ganymede&rdquo;.
+      </p>
     ),
   },
   {
     id: "daf",
     name: "Donor-advised fund (DAF)",
     body: (
-      <>
-        <p>
-          Recommend a grant to <strong>{LEGAL_NAME}</strong>, EIN{" "}
-          <strong>{EIN}</strong>, from your fund&rsquo;s site. Most funds find
-          us by the EIN. If your fund needs a contact person, use Jasper Mayone
-          at <Mail to={DONATE_EMAIL} />.
-        </p>
-      </>
+      <p>
+        Recommend a grant to <strong>{LEGAL_NAME}</strong>, EIN{" "}
+        <strong>{EIN}</strong>, from your fund&rsquo;s site. Most funds find
+        us by the EIN. If your fund needs a contact person, use Jasper Mayone
+        at <Mail to={DONATE_EMAIL} />.
+      </p>
     ),
   },
   {
     id: "employer-match",
     name: "Employer matching",
     body: (
-      <>
-        <p>
-          Many employers match personal gifts of money, such as a check or a
-          bank transfer, to 501(c)(3) organizations. Give, then ask your
-          employer to match it with our EIN, {EIN}. Some employers first need us
-          to be listed on their giving platform. If they need a form or a
-          listing from us, email{" "}
-          <Mail to={DONATE_EMAIL} subject="Employer match" />.
-        </p>
-      </>
+      <p>
+        Many employers match personal gifts of money, such as a check or a
+        bank transfer, to 501(c)(3) organizations. Give, then ask your
+        employer to match it with our EIN, {EIN}. Some employers first need us
+        to be listed on their giving platform. If they need a form or a
+        listing from us, email{" "}
+        <Mail to={DONATE_EMAIL} subject="Employer match" />.
+      </p>
     ),
   },
   {
     id: "stock",
     name: "Stock and other securities",
     body: (
-      <>
-        <p>
-          Email <Mail to={DONATE_EMAIL} subject="Gift of stock" /> before you
-          start the transfer. We will set up how to receive it and confirm the
-          details with your broker.
-        </p>
-      </>
+      <p>
+        Email <Mail to={DONATE_EMAIL} subject="Gift of stock" /> before you
+        start the transfer. We will set up how to receive it and confirm the
+        details with your broker.
+      </p>
     ),
   },
   {
     id: "legacy",
     name: "Wills, trusts and retirement accounts",
     body: (
-      <>
-        <p>
-          You can name Patchwork Labs as a beneficiary of a will, a trust, an
-          IRA or another retirement account. Use our legal name,{" "}
-          <strong>{LEGAL_NAME}</strong>, our EIN, {EIN}, and our mailing
-          address. We would love to know about it so we can thank you, but you
-          don&rsquo;t have to tell us.
-        </p>
-      </>
+      <p>
+        You can name Patchwork Labs as a beneficiary of a will, a trust, an
+        IRA or another retirement account. Use our legal name,{" "}
+        <strong>{LEGAL_NAME}</strong>, our EIN, {EIN}, and our mailing
+        address. We would love to know about it so we can thank you, but you
+        don&rsquo;t have to tell us.
+      </p>
     ),
   },
   {
     id: "hardware",
     name: "Hardware and equipment",
     body: (
-      <>
-        <p>
-          Project Ganymede takes GPUs, servers, networking gear and storage,
-          including retired clusters and engineering samples. Email{" "}
-          <Mail to={GANYMEDE_EMAIL} subject="Hardware donation" /> with what you
-          have. See{" "}
-          <Link href="/ganymede" className={linkClass}>
-            Project Ganymede
-          </Link>{" "}
-          for what the hardware is for.
-        </p>
-      </>
+      <p>
+        Project Ganymede takes GPUs, servers, networking gear and storage,
+        including retired clusters and engineering samples. Email{" "}
+        <Mail to={GANYMEDE_EMAIL} subject="Hardware donation" /> with what you
+        have. See{" "}
+        <Link href="/ganymede" className={linkClass}>
+          Project Ganymede
+        </Link>{" "}
+        for what the hardware is for.
+      </p>
     ),
   },
 ];
@@ -221,7 +171,6 @@ const methods: Method[] = [
 export default function Donate() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6">
-      {/* Hero */}
       <section className="py-12 sm:py-14">
         <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">
           Support Patchwork Labs
@@ -257,7 +206,6 @@ export default function Donate() {
         )}
       </section>
 
-      {/* What a gift does */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">What your gift does</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-3">
@@ -276,7 +224,6 @@ export default function Donate() {
         </p>
       </section>
 
-      {/* Ways to give */}
       <section id="ways-to-give" className="scroll-mt-8 py-8">
         <h2 className="font-display text-3xl font-bold">Ways to give</h2>
         <nav
@@ -305,7 +252,6 @@ export default function Donate() {
         </div>
       </section>
 
-      {/* Details for your records */}
       <section id="details" className="scroll-mt-8 py-8">
         <h2 className="font-display text-3xl font-bold">
           Details for your records
@@ -343,7 +289,6 @@ export default function Donate() {
         </p>
       </section>
 
-      {/* Talk to a person */}
       <section id="talk" className="scroll-mt-8 py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Talk to a person</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">

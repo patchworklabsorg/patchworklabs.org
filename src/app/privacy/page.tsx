@@ -1,13 +1,15 @@
-import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import Bullets from "@/components/bullets";
+import Mail from "@/components/mail";
+import { pageMetadata } from "@/lib/metadata";
 import { PRIVACY_EMAIL, DATA_PAGE_PATH } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "What Patchwork Labs collects, why we collect it, and what we do with it. The short version: as little as possible, and we never sell it.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const collected = [
   {
@@ -96,7 +98,6 @@ export default function Privacy() {
         </Link>
       </section>
 
-      {/* This website */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">This website</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -107,7 +108,6 @@ export default function Privacy() {
         </p>
       </section>
 
-      {/* What we collect */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           What we collect, and why
@@ -122,22 +122,11 @@ export default function Privacy() {
         </div>
       </section>
 
-      {/* What we won't do */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">What we promise</h2>
-        <ul className="mt-6 max-w-2xl space-y-3 text-ink-soft">
-          {promises.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span aria-hidden className="select-none text-grape">
-                ✦
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <Bullets items={promises} />
       </section>
 
-      {/* Minors */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           Members under 18
@@ -156,31 +145,16 @@ export default function Privacy() {
           their browser and an identifier for their device, and use these only
           to check that the consent is real.
         </p>
-        <ul className="mt-6 max-w-2xl space-y-3 text-ink-soft">
-          {guardianRetention.map((item) => (
-            <li key={item} className="flex gap-3">
-              <span aria-hidden className="select-none text-grape">
-                ✦
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <Bullets items={guardianRetention} />
       </section>
 
-      {/* Your choices */}
       <section className="py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Questions and requests</h2>
         <div className="patch mt-8 max-w-2xl bg-orchid-soft p-6 sm:p-8">
           <p className="text-ink-soft">
             Want to see what we have about you, fix something, or have it
             deleted? Email{" "}
-            <a
-              href={`mailto:${PRIVACY_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {PRIVACY_EMAIL}
-            </a>{" "}
+            <Mail to={PRIVACY_EMAIL} />{" "}
             and we&rsquo;ll take care of it. We&rsquo;re a small team of
             volunteers, but we answer.
           </p>

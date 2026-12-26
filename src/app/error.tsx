@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { Link } from "next-view-transitions";
+import Mail from "@/components/mail";
 import { CONTACT_EMAIL } from "@/lib/site";
 
 export default function Error({
@@ -27,12 +28,7 @@ export default function Error({
         <p className="mt-6 max-w-2xl text-lg text-ink-soft">
           Something broke while loading this page. That&rsquo;s on us, not you.
           Give it another try, and if it keeps happening, email us at{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="font-medium text-grape hover:underline"
-          >
-            {CONTACT_EMAIL}
-          </a>{" "}
+          <Mail to={CONTACT_EMAIL} />{" "}
           so we can mend it.
         </p>
         <div className="mt-8 flex flex-wrap gap-4">

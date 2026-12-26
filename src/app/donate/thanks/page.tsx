@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import Mail from "@/components/mail";
 import { DONATE_EMAIL, DONATE_PATH, EIN, LEGAL_NAME } from "@/lib/site";
 
 // Stripe sends donors here after a card gift. It is not useful on its own, so
@@ -27,12 +28,7 @@ export default function DonateThanks() {
         </p>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           No letter after an hour, or a question about your gift? Email{" "}
-          <a
-            href={`mailto:${DONATE_EMAIL}?subject=${encodeURIComponent("My card gift")}`}
-            className="font-medium text-grape hover:underline"
-          >
-            {DONATE_EMAIL}
-          </a>
+          <Mail to={DONATE_EMAIL} subject="My card gift" />
           .
         </p>
         <div className="mt-8 flex flex-wrap gap-4">

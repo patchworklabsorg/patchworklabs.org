@@ -51,19 +51,12 @@ export default function NotFound() {
           aria-hidden
           className="patch patch-tilt-r grid shrink-0 grid-cols-3 gap-2 bg-paper p-4"
         >
-          {PATCHES.map((bg, i) =>
-            bg ? (
-              <div
-                key={i}
-                className={`h-12 w-12 rounded-lg border-2 border-dashed border-ink-soft sm:h-14 sm:w-14 ${bg}`}
-              />
-            ) : (
-              <div
-                key={i}
-                className="h-12 w-12 rounded-lg border-2 border-dashed border-ink-soft opacity-30 sm:h-14 sm:w-14"
-              />
-            ),
-          )}
+          {PATCHES.map((bg, i) => (
+            <div
+              key={i}
+              className={`h-12 w-12 rounded-lg border-2 border-dashed border-ink-soft sm:h-14 sm:w-14 ${bg ?? "opacity-30"}`}
+            />
+          ))}
         </div>
       </section>
     </div>

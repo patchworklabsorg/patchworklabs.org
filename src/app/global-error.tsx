@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { GeistSans } from "geist/font/sans";
+import Mail from "@/components/mail";
 import { shantellSans } from "@/lib/fonts";
 import { CONTACT_EMAIL } from "@/lib/site";
 import "./globals.css";
@@ -42,12 +43,7 @@ export default function GlobalError({
               Something broke badly enough that we couldn&rsquo;t even load the
               rest of the site. Give it another try, and if it keeps happening,
               email us at{" "}
-              <a
-                href={`mailto:${CONTACT_EMAIL}`}
-                className="font-medium text-grape hover:underline"
-              >
-                {CONTACT_EMAIL}
-              </a>{" "}
+              <Mail to={CONTACT_EMAIL} />{" "}
               so we can mend it.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
