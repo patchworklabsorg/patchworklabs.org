@@ -40,6 +40,10 @@ const COLORS = {
   rule: rgb(0xe4 / 255, 0xe0 / 255, 0xee / 255),
 };
 
+// The letter's fonts have no glyph for a character in the donor's text. The
+// PDF would show an empty box, so a person must write this letter.
+export class UnprintableText extends Error {}
+
 const PAGE = { width: 612, height: 792, margin: 64 };
 
 export function formatAmount(amountCents: number, currency: string): string {
@@ -59,7 +63,13 @@ export function formatDate(date: Date): string {
 // Donor text comes from Checkout. Drop control characters and cap the length
 // so a value cannot break the layout or the email.
 export function cleanText(text: string, max: number): string {
-  const clean = text.replace(/[\u0000-\u001f\u007f-\u009f]/g, " ").replace(/\s+/g, " ").trim();
+  const clean = text
+    .normalize("NFC")
+    // Invisible characters that come along with pasted text.
+    .replace(/[\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "")
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   // Count code points, so a cut never splits an emoji in two.
   const chars = Array.from(clean);
   return chars.length > max ? `${chars.slice(0, max - 1).join("").trimEnd()}…` : clean;
@@ -95,6 +105,25 @@ export function letterFilename(gift: Gift): string {
     timeZone: "America/New_York",
   }).format(gift.receivedAt);
   return `patchwork-labs-gift-letter-${day}.pdf`;
+}
+
+function assertPrintable(texts: string[], fonts: PDFFont[]) {
+  const sets = fonts.map((font) => new Set(font.getCharacterSet()));
+  const missing = new Set(
+    Array.from(texts.join("")).filter(
+      (char) =>
+        // Poppins has Devanagari, but fontkit throws when it shapes it.
+        /\p{Script=Devanagari}/u.test(char) ||
+        sets.some((set) => !set.has(char.codePointAt(0)!)),
+    ),
+  );
+  if (missing.size === 0) return;
+  const codes = Array.from(missing)
+    .slice(0, 5)
+    .map((char) => `U+${char.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`);
+  throw new UnprintableText(
+    `the letter font cannot show the donor's name or address (${codes.join(", ")})`,
+  );
 }
 
 function wrap(text: string, font: PDFFont, size: number, width: number) {
@@ -148,6 +177,7 @@ export async function buildGiftLetter(gift: Gift): Promise<Uint8Array> {
   const regular = await doc.embedFont(regularBytes, { subset: true });
   const medium = await doc.embedFont(mediumBytes, { subset: true });
   const semiBold = await doc.embedFont(semiBoldBytes, { subset: true });
+  assertPrintable([gift.donorName, ...gift.addressLines], [regular, medium]);
   const logo = await doc.embedPng(logoBytes);
   const signature = await embedSignature(doc);
 

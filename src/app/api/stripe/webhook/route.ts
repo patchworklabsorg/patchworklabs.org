@@ -3,6 +3,7 @@ import {
   cleanText,
   formatAmount,
   letterFilename,
+  UnprintableText,
   type Gift,
 } from "@/lib/donation-letter/letter";
 import {
@@ -321,7 +322,17 @@ export async function POST(request: Request) {
     };
 
     // Build first, so the claim covers only the send itself.
-    const pdf = await buildGiftLetter(gift);
+    let pdf: Uint8Array;
+    try {
+      pdf = await buildGiftLetter(gift);
+    } catch (error) {
+      if (!(error instanceof UnprintableText)) throw error;
+      const letterNeeded = meta.letter_claimed_at
+        ? `${error.message}; an earlier try may have sent a letter: check Resend`
+        : error.message;
+      await tagIntent(intentId, { ...base, letter_needed: letterNeeded });
+      return Response.json({ letter: "needs a person", reason: letterNeeded });
+    }
     env("RESEND_API_KEY");
     if (!meta.letter_claimed_at) {
       await tagIntent(intentId, { ...base, letter_claimed_at: new Date().toISOString() });
