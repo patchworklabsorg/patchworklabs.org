@@ -53,7 +53,6 @@ export const MAILING_ADDRESS = [
 // Project Ganymede inbox: project pitches and resource donations.
 export const GANYMEDE_EMAIL = "ganymede@patchworklabs.org";
 
-export const SITE_NAME = "Patchwork Labs";
 export const SITE_URL = "https://patchworklabs.org";
 
 // "What we do with your data": the public page on ID checks, ID images,

@@ -1,4 +1,5 @@
 import { Link } from "next-view-transitions";
+import Mail from "@/components/mail";
 import {
   CONTACT_EMAIL,
   DATA_PAGE_PATH,
@@ -22,12 +23,7 @@ export default function Footer() {
           </p>
           <p>
             Questions or partnerships:{" "}
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {CONTACT_EMAIL}
-            </a>
+            <Mail to={CONTACT_EMAIL} />
           </p>
           <p>
             Want to support our work? Every way to give is on our{" "}
@@ -38,12 +34,7 @@ export default function Footer() {
               donate page
             </Link>
             , or email Jasper directly:{" "}
-            <a
-              href={`mailto:${DONATE_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {DONATE_EMAIL}
-            </a>
+            <Mail to={DONATE_EMAIL} />
           </p>
         </div>
         <nav className="flex flex-col gap-2">

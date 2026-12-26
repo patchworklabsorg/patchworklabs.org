@@ -10,7 +10,6 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6">
-      {/* Hero */}
       <section className="flex flex-col-reverse items-start gap-10 py-16 sm:flex-row sm:items-center sm:py-24">
         <div>
           <p className="font-display text-lg text-grape">
@@ -49,7 +48,6 @@ export default function Home() {
         />
       </section>
 
-      {/* Mission */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Our mission</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -60,7 +58,6 @@ export default function Home() {
         </p>
       </section>
 
-      {/* Projects underway */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Projects underway</h2>
         <div className="mt-6 grid gap-6 sm:grid-cols-[3fr_2fr]">
@@ -94,7 +91,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Community */}
       <section className="py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Community</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">

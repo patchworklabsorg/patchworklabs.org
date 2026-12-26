@@ -1,5 +1,6 @@
 import { Link } from "next-view-transitions";
 import Bullets from "@/components/bullets";
+import Mail from "@/components/mail";
 import DeletionPipeline from "@/components/your-data/deletion-pipeline";
 import KnotDiagram from "@/components/your-data/knot-diagram";
 import RetentionTable from "@/components/your-data/retention-table";
@@ -13,8 +14,7 @@ import {
 } from "@/lib/site";
 
 // Public, plain-English version of how Weave handles ID checks and personal
-// data. Use <Placeholder> (components/your-data/placeholder) for a number
-// that is not decided yet: it blocks a production deploy until it is replaced.
+// data.
 
 const description =
   "How we check IDs for program resources, what we collect and why, and what happens to your data when you delete your account. Written for members and their parents or guardians.";
@@ -84,7 +84,6 @@ const collected = [
 export default function YourData() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6">
-      {/* Hero */}
       <section className="py-12 sm:py-14">
         <h1 className="font-display text-4xl font-bold leading-tight sm:text-5xl">
           What we do with your data
@@ -135,7 +134,6 @@ export default function YourData() {
         </nav>
       </section>
 
-      {/* The community is open */}
       <section id="open" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           The community is open
@@ -172,7 +170,6 @@ export default function YourData() {
         </div>
       </section>
 
-      {/* The ID check */}
       <section id="id-check" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">How the ID check works</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -248,7 +245,6 @@ export default function YourData() {
         />
       </section>
 
-      {/* The ID check with Didit */}
       <section id="didit" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           The ID check with Didit
@@ -324,7 +320,6 @@ export default function YourData() {
         />
       </section>
 
-      {/* What we collect */}
       <section id="collect" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           What we collect, and why
@@ -350,7 +345,6 @@ export default function YourData() {
         </p>
       </section>
 
-      {/* Minors */}
       <section id="under-18" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">Members under 18</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -364,19 +358,13 @@ export default function YourData() {
             "We keep the guardian contact until you turn 18 or leave the program. When you delete your account, we delete it.",
             <>
               Parents and guardians can email{" "}
-              <a
-                href={`mailto:${PRIVACY_EMAIL}`}
-                className="font-medium text-grape hover:underline"
-              >
-                {PRIVACY_EMAIL}
-              </a>{" "}
+              <Mail to={PRIVACY_EMAIL} />{" "}
               any time to ask what we have, or to ask us to delete it.
             </>,
           ]}
         />
       </section>
 
-      {/* Demographics */}
       <section id="demographics" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           Your demographic answers
@@ -424,7 +412,6 @@ export default function YourData() {
         />
       </section>
 
-      {/* ID images */}
       <section id="id-images" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">Your ID images</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -504,7 +491,6 @@ export default function YourData() {
         </div>
       </section>
 
-      {/* Download or delete */}
       <section id="delete" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           Download or delete your data
@@ -538,7 +524,6 @@ export default function YourData() {
         </div>
       </section>
 
-      {/* What delete actually deletes */}
       <section id="what-delete-deletes" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           What delete actually deletes
@@ -561,7 +546,6 @@ export default function YourData() {
         <RetentionTimeline />
       </section>
 
-      {/* The Knot */}
       <section id="knot" className="scroll-mt-6 py-8">
         <h2 className="font-display text-3xl font-bold">
           The Knot: the one thing we keep
@@ -611,18 +595,12 @@ export default function YourData() {
         />
       </section>
 
-      {/* Questions */}
       <section className="py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Questions</h2>
         <div className="patch mt-8 max-w-2xl bg-orchid-soft p-6 sm:p-8">
           <p className="text-ink-soft">
             Something here unclear, or something you want to check? Email{" "}
-            <a
-              href={`mailto:${PRIVACY_EMAIL}`}
-              className="font-medium text-grape hover:underline"
-            >
-              {PRIVACY_EMAIL}
-            </a>
+            <Mail to={PRIVACY_EMAIL} />
             . Parents and guardians are welcome to ask too. If we change how
             we handle your data, we update this page and the date at the top,
             and big changes get announced in the Slack.

@@ -1,3 +1,4 @@
+import Mail from "@/components/mail";
 import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, EIN, MAILING_ADDRESS } from "@/lib/site";
 
@@ -46,12 +47,7 @@ export default function Imprint() {
         <h2 className="font-display text-3xl font-bold">Contact</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
           Email:{" "}
-          <a
-            href={`mailto:${CONTACT_EMAIL}`}
-            className="font-medium text-grape hover:underline"
-          >
-            {CONTACT_EMAIL}
-          </a>
+          <Mail to={CONTACT_EMAIL} />
         </p>
       </section>
 

@@ -38,10 +38,6 @@ export const metadata: Metadata = {
       "Making making accessible: hardware grants, compute, and a community of makers who help each other build.",
     images: ["/og.png"],
   },
-  robots: {
-    index: true,
-    follow: true,
-  },
 };
 
 export const viewport: Viewport = {

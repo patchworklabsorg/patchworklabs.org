@@ -1,5 +1,6 @@
 import { Link } from "next-view-transitions";
 import Bullets from "@/components/bullets";
+import Mail from "@/components/mail";
 import { pageMetadata } from "@/lib/metadata";
 import {
   DATA_PAGE_PATH,
@@ -90,7 +91,6 @@ const safeguards: React.ReactNode[] = [
 export default function Ganymede() {
   return (
     <div className="mx-auto w-full max-w-4xl px-6">
-      {/* Hero */}
       <section className="py-12 sm:py-16">
         <p className="font-display text-lg text-teal">
           A program of{" "}
@@ -111,7 +111,6 @@ export default function Ganymede() {
         </div>
       </section>
 
-      {/* Our focus */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Our focus</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -130,7 +129,6 @@ export default function Ganymede() {
         </p>
       </section>
 
-      {/* Mission */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Our mission</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -180,7 +178,6 @@ export default function Ganymede() {
         </p>
       </section>
 
-      {/* Why Ganymede */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           Why &ldquo;Ganymede&rdquo;
@@ -209,7 +206,6 @@ export default function Ganymede() {
         </div>
       </section>
 
-      {/* Who it's for */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">Who it&rsquo;s for</h2>
         <p className="mt-4 max-w-2xl text-lg text-ink-soft">
@@ -237,7 +233,6 @@ export default function Ganymede() {
         </p>
       </section>
 
-      {/* How it works */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">How it works</h2>
         <ol className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -255,7 +250,6 @@ export default function Ganymede() {
         </ol>
       </section>
 
-      {/* Approval criteria */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           What makes a good pitch
@@ -289,7 +283,6 @@ export default function Ganymede() {
         </div>
       </section>
 
-      {/* Community & mentorship */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           Community &amp; mentorship
@@ -322,7 +315,6 @@ export default function Ganymede() {
         </div>
       </section>
 
-      {/* Safety */}
       <section className="py-8">
         <h2 className="font-display text-3xl font-bold">
           Safety &amp; responsible use
@@ -336,7 +328,6 @@ export default function Ganymede() {
         <Bullets items={safeguards} />
       </section>
 
-      {/* Get involved */}
       <section className="py-8 pb-16">
         <h2 className="font-display text-3xl font-bold">Get involved</h2>
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
@@ -348,12 +339,7 @@ export default function Ganymede() {
               Our pilot is currently invite-only, but the best way to
               introduce yourself is to join the Patchwork Labs Slack
               community, or email your project pitch straight to{" "}
-              <a
-                href={`mailto:${GANYMEDE_EMAIL}`}
-                className="font-medium text-grape hover:underline"
-              >
-                {GANYMEDE_EMAIL}
-              </a>
+              <Mail to={GANYMEDE_EMAIL} />
               .
             </p>
             <a
