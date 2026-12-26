@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import Bullets from "@/components/bullets";
 import {
   DATA_PAGE_PATH,
   GANYMEDE_EMAIL,
@@ -356,16 +357,7 @@ export default function Ganymede() {
           due diligence, enough to keep everyone safe without burying makers
           in bureaucracy:
         </p>
-        <ul className="mt-6 max-w-2xl space-y-3 text-ink-soft">
-          {safeguards.map((item, i) => (
-            <li key={i} className="flex gap-3">
-              <span aria-hidden className="select-none text-grape">
-                ✦
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
+        <Bullets items={safeguards} />
       </section>
 
       {/* Get involved */}

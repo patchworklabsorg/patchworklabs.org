@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import Bullets from "@/components/bullets";
 import DeletionPipeline from "@/components/your-data/deletion-pipeline";
 import KnotDiagram from "@/components/your-data/knot-diagram";
 import RetentionTable from "@/components/your-data/retention-table";
@@ -103,21 +104,6 @@ const collected = [
     className: "bg-grape-soft patch-tilt-r",
   },
 ];
-
-function Bullets({ items }: { items: React.ReactNode[] }) {
-  return (
-    <ul className="mt-6 max-w-2xl space-y-3 text-ink-soft">
-      {items.map((item, i) => (
-        <li key={i} className="flex gap-3">
-          <span aria-hidden className="select-none text-grape">
-            ✦
-          </span>
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function YourData() {
   return (
