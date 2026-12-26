@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.2" baseProfile="tiny-ps" viewBox="0 0 1000 1000">
+<title>Patchwork Labs</title>
+<rect width="1000" height="1000" fill="#2E0A5C"/>
+<g transform="translate(-9.6 39.4) scale(0.98)">
+<path fill="#9345DB" d="M384 197C330 200 285 206 250 218C205 234 183 262 175 305C166 350 163 395 163 437H386Z"/>
+<path fill="#5B1BA6" d="M384 197C470 189 590 192 690 208C755 220 787 250 797 305C803 345 805 395 805 437H384Z"/>
+<path fill="#6A28CC" d="M163 437H388V711C330 707 280 700 245 688C200 672 178 640 172 580C167 530 163 485 163 437Z"/>
+<path fill="#2F74E0" d="M388 437H614V668H388Z"/>
+<path fill="#0BAA9A" d="M614 437H805C805 480 803 530 797 580C789 630 762 664 720 680C690 690 650 696 614 702Z"/>
+<path fill="#4D2BC4" d="M388 666H614V702C602 712 602 730 608 750C616 780 632 802 652 822C590 812 530 775 470 716C440 715 414 713 388 711Z"/>
+<path fill="none" stroke="#F4F0FF" stroke-width="20" stroke-linecap="round" stroke-dasharray="46 40" d="M545 408L322 640"/>
+<path fill="none" stroke="#F4F0FF" stroke-width="14" stroke-linecap="round" d="M738 222C790 262 880 262 908 198"/>
+<path fill="#F4F0FF" fill-rule="evenodd" d="M562 390L700 190C704 130 750 82 792 84C820 88 812 130 790 160C772 184 750 200 730 206ZM728 176C724 146 752 110 782 106C788 122 762 164 728 176Z"/>
+</g>
+</svg>
