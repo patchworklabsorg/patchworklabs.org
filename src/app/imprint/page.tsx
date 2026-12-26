@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, EIN, MAILING_ADDRESS } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Imprint",
   description:
     "Legal notice (Impressum) for Patchwork Labs in accordance with § 5 DDG: operator identification, representative, and contact details.",
-  alternates: { canonical: "/imprint" },
-};
+  path: "/imprint",
+});
 
 export default function Imprint() {
   return (

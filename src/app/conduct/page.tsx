@@ -1,12 +1,12 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import { CONTACT_EMAIL, DONATE_EMAIL } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Code of Conduct",
   description:
     "The Patchwork Labs code of conduct: how we treat each other in the Slack, on Ganymede infrastructure, and everywhere the community gathers.",
-  alternates: { canonical: "/conduct" },
-};
+  path: "/conduct",
+});
 
 const expectations = [
   {

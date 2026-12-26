@@ -1,44 +1,20 @@
-import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Bullets from "@/components/bullets";
+import { pageMetadata } from "@/lib/metadata";
 import {
   DATA_PAGE_PATH,
   GANYMEDE_EMAIL,
-  SITE_URL,
   slackUrl,
 } from "@/lib/site";
 
 const description =
   "Free compute, server access, and mentorship for students and independent researchers locked out of university research resources.";
 
-// Page-level openGraph/twitter replace the layout's objects wholesale, so the
-// shared image and site fields are repeated here.
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Project Ganymede",
   description,
-  alternates: { canonical: "/ganymede" },
-  openGraph: {
-    title: "Project Ganymede | Patchwork Labs",
-    description,
-    url: `${SITE_URL}/ganymede`,
-    siteName: "Patchwork Labs",
-    type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Patchwork Labs: a community of makers, stitched together from around the world.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Project Ganymede | Patchwork Labs",
-    description,
-    images: ["/og.png"],
-  },
-};
+  path: "/ganymede",
+});
 
 const steps = [
   {

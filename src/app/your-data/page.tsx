@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
 import Bullets from "@/components/bullets";
 import DeletionPipeline from "@/components/your-data/deletion-pipeline";
@@ -6,10 +5,10 @@ import KnotDiagram from "@/components/your-data/knot-diagram";
 import RetentionTable from "@/components/your-data/retention-table";
 import RetentionTimeline from "@/components/your-data/retention-timeline";
 import VerificationFlow from "@/components/your-data/verification-flow";
+import { pageMetadata } from "@/lib/metadata";
 import {
   PRIVACY_EMAIL,
   DATA_PAGE_PATH,
-  SITE_URL,
   slackUrl,
 } from "@/lib/site";
 
@@ -20,34 +19,11 @@ import {
 const description =
   "How we check IDs for program resources, what we collect and why, and what happens to your data when you delete your account. Written for members and their parents or guardians.";
 
-// Page-level openGraph/twitter replace the layout's objects wholesale, so the
-// shared image and site fields are repeated here.
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "What we do with your data",
   description,
-  alternates: { canonical: DATA_PAGE_PATH },
-  openGraph: {
-    title: "What we do with your data | Patchwork Labs",
-    description,
-    url: `${SITE_URL}${DATA_PAGE_PATH}`,
-    siteName: "Patchwork Labs",
-    type: "website",
-    images: [
-      {
-        url: "/og.png",
-        width: 1200,
-        height: 630,
-        alt: "Patchwork Labs: a community of makers, stitched together from around the world.",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "What we do with your data | Patchwork Labs",
-    description,
-    images: ["/og.png"],
-  },
-};
+  path: DATA_PAGE_PATH,
+});
 
 const sections = [
   { id: "open", label: "The community is open" },

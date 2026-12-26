@@ -1,13 +1,13 @@
-import type { Metadata } from "next";
 import { Link } from "next-view-transitions";
+import { pageMetadata } from "@/lib/metadata";
 import { PRIVACY_EMAIL, DATA_PAGE_PATH } from "@/lib/site";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "Privacy Policy",
   description:
     "What Patchwork Labs collects, why we collect it, and what we do with it. The short version: as little as possible, and we never sell it.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 const collected = [
   {
