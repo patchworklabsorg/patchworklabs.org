@@ -65,6 +65,8 @@ export function formatDate(date: Date): string {
 export function cleanText(text: string, max: number): string {
   const clean = text
     .normalize("NFC")
+    // Invisible characters that come along with pasted text.
+    .replace(/[\u00ad\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]/g, "")
     .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
     .replace(/\s+/g, " ")
     .trim();

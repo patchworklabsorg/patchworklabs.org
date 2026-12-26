@@ -327,8 +327,11 @@ export async function POST(request: Request) {
       pdf = await buildGiftLetter(gift);
     } catch (error) {
       if (!(error instanceof UnprintableText)) throw error;
-      await tagIntent(intentId, { ...base, letter_needed: error.message });
-      return Response.json({ letter: "needs a person", reason: error.message });
+      const letterNeeded = meta.letter_claimed_at
+        ? `${error.message}; an earlier try may have sent a letter: check Resend`
+        : error.message;
+      await tagIntent(intentId, { ...base, letter_needed: letterNeeded });
+      return Response.json({ letter: "needs a person", reason: letterNeeded });
     }
     env("RESEND_API_KEY");
     if (!meta.letter_claimed_at) {
