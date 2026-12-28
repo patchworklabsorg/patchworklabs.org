@@ -110,6 +110,10 @@ function pick(target) {
 }
 
 Office.onReady(function () {
+  if (!isStaff()) {
+    document.body.innerHTML = "<h1>Patchwork Labs staff only</h1><p>This add-in works only with a patchworklabs.org mailbox.</p>";
+    return;
+  }
   var saved = Office.context.roamingSettings.get(SETTINGS_KEY) || {};
   choice = getChoice();
   choice.changed = {};

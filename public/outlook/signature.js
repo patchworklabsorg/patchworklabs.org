@@ -5,6 +5,15 @@
 
 var SETTINGS_KEY = "patchworkSignature";
 
+// These files are public, because Outlook loads them with no sign-in. So the
+// add-in works only in a mailbox on this domain.
+var DOMAIN = "@patchworklabs.org";
+
+function isStaff() {
+  var email = String(Office.context.mailbox.userProfile.emailAddress || "").toLowerCase();
+  return email.length > DOMAIN.length && email.slice(-DOMAIN.length) === DOMAIN;
+}
+
 // Shown until a person changes their details in the add-in. The key is the
 // username (the part of the main address before the @). A person who is not
 // here still gets a signature, with the name from Outlook.
@@ -79,6 +88,7 @@ function buildText(design, person) {
 
 // Puts the picked signature in the open message. done(error) always runs.
 function applySignature(done) {
+  if (!isStaff()) return done(null);
   var item = Office.context.mailbox.item;
   var person = getChoice();
   item.getComposeTypeAsync(function (type) {

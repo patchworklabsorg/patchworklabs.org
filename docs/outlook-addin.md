@@ -30,6 +30,12 @@ A new person gets the add-in when you add them to that group.
 - They can change their name, pronouns and title. The address is always the main address of their mailbox.
 - Other mail apps, such as Apple Mail, do not run add-ins.
 
+## Who can use it
+
+Outlook loads the files with no sign-in, so they are public. The add-in checks the main address of the mailbox and does nothing if it is not on `patchworklabs.org`. This stops a person who loads our add-in in their own Outlook. It cannot stop a person who copies the code or a signature. Put no secret in these files.
+
+A person who can merge to this repo can change code that runs in the open emails of staff. Review each change to `public/outlook`.
+
 ## Change it
 
 - **A person's title:** edit `TEAM` in `signature.js`. It does not change a title that the person typed. A person who is not in `TEAM` still gets a signature, with the name from Outlook and no title.
