@@ -23,7 +23,7 @@ const steps: { name: string; body: React.ReactNode; className: string }[] = [
     name: "Submit in Krater",
     body: (
       <>
-        Applicant submits a project proposal in{" "}
+        Applications are open. Applicant submits a project proposal in{" "}
         <a
           href={KRATER_URL}
           className="font-medium text-grape hover:underline"
@@ -119,7 +119,7 @@ export default function Ganymede() {
           All it takes is a good idea and the drive to build it.
         </p>
         <div className="patch mt-8 inline-block bg-orchid-soft px-4 py-2 text-sm font-medium">
-          Current status: early stages, pilot underway
+          Current status: applications open through Krater
         </div>
       </section>
 
@@ -356,7 +356,8 @@ export default function Ganymede() {
               Students &amp; researchers
             </h3>
             <p className="mt-3 text-ink-soft">
-              Start in Slack, then apply in Krater. Join the Patchwork Labs
+              Applications are open through Krater. Start in Slack, then
+              apply in Krater. Join the Patchwork Labs
               Slack community and make a Patchwork account. Once you are a
               full Slack member, sign in to Krater with your Patchwork
               account and start a proposal.
