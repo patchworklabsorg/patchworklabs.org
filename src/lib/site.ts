@@ -12,18 +12,18 @@ export const CONTACT_EMAIL = "team@patchworklabs.org";
 // Questions about personal data, takeout and deletion (the data page and the privacy policy).
 export const PRIVACY_EMAIL = "privacy@patchworklabs.org";
 // Financial contributions and project collaborations go straight to Jasper.
-export const DONATE_EMAIL = "jasper@patchworklabs.org";
+export const DONATE_EMAIL = "mayonej@patchworklabs.org";
 // Jasper and Kieran share donor work. The donate page lists both.
 export const DONOR_CONTACTS = [
   {
     name: "Jasper Mayone",
     role: "Founder & Director of Programs",
-    email: "jasper@patchworklabs.org",
+    email: "mayonej@patchworklabs.org",
   },
   {
     name: "Kieran Klukas",
     role: "Board Secretary/Treasurer",
-    email: "kieran@patchworklabs.org",
+    email: "klukaskpatchworklabs.org",
   },
 ] as const;
 // A Google Group that gets a blind copy of every gift letter, with the PDF.

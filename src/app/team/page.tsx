@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { pageMetadata } from "@/lib/metadata";
+import Image from "next/image";
 
 export const metadata = pageMetadata({
   title: "Team",
@@ -26,7 +26,7 @@ const team: TeamMember[] = [
     name: "Jasper Mayone",
     pronouns: "he/they",
     role: "Founder & Director of Programs",
-    email: "jasper@patchworklabs.org",
+    email: "mayonej@patchworklabs.org",
     patchColor: "bg-grape-soft",
     photo: "/team/jasper-card.jpg",
     bio: [
@@ -40,7 +40,7 @@ const team: TeamMember[] = [
     name: "Kieran Klukas",
     pronouns: "he/him",
     role: "Board Secretary/Treasurer",
-    email: "kieran@patchworklabs.org",
+    email: "klukask@patchworklabs.org",
     patchColor: "bg-teal-soft",
     photo: "/team/kieran-v2.png",
     bio: [
@@ -52,7 +52,7 @@ const team: TeamMember[] = [
     name: "Dominic Petrarca",
     pronouns: "he/him",
     role: "Board Member",
-    email: "dominic@patchworklabs.org",
+    email: "petrarcad@patchworklabs.org",
     patchColor: "bg-violet-soft",
     photo: "/team/dominic-headshot.jpg",
     bio: [
@@ -65,7 +65,7 @@ const team: TeamMember[] = [
     name: "Adam Sidwa",
     pronouns: "he/him",
     role: "Project Ganymede Administrator",
-    email: "adam.sidwa@patchworklabs.org",
+    email: "sidwaa@patchworklabs.org",
     patchColor: "bg-orchid-soft",
     photo: "/team/adam-headshot.jpg",
     bio: [
