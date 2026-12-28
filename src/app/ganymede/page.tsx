@@ -24,7 +24,10 @@ const steps: { name: string; body: React.ReactNode; className: string }[] = [
     body: (
       <>
         Applicant submits a project proposal in{" "}
-        <a href={KRATER_URL} className="font-medium text-grape hover:underline">
+        <a
+          href={KRATER_URL}
+          className="font-medium text-grape hover:underline"
+        >
           Krater
         </a>
         , our application and compute portal.
@@ -381,8 +384,8 @@ export default function Ganymede() {
               >
                 code of conduct
               </Link>
-              , and your demographic answers saved in Weave. To get funded, every team
-              member needs ID verification. Participants under 18 also need
+              , and your demographic answers saved in Weave. To get funded,
+              every team member needs ID verification. Participants under 18 also need
               parent or guardian consent.{" "}
               <Link
                 href={DATA_PAGE_PATH}
