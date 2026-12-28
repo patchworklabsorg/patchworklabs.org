@@ -23,7 +23,7 @@ export const DONOR_CONTACTS = [
   {
     name: "Kieran Klukas",
     role: "Board Secretary/Treasurer",
-    email: "klukaskpatchworklabs.org",
+    email: "klukask@patchworklabs.org",
   },
 ] as const;
 // A Google Group that gets a blind copy of every gift letter, with the PDF.
