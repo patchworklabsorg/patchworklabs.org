@@ -1,7 +1,7 @@
 // The "Seam" email signature: the logo joined to the details by a stitch line.
 // Mail apps ignore web fonts and most CSS, so this is a table with inline
 // styles, and the logo loads from the live site. The same design is in
-// patchworklabsorg/infra, m365/signatures/seam.html. Change both together.
+// public/outlook/signature.js. Change both together.
 import { SLACK_URL } from "@/lib/site";
 
 const FONT = "font-family:'Segoe UI',Helvetica,Arial,sans-serif;";
