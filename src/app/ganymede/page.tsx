@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/metadata";
 import {
   DATA_PAGE_PATH,
   GANYMEDE_EMAIL,
+  KRATER_URL,
   slackUrl,
 } from "@/lib/site";
 
@@ -17,15 +18,23 @@ export const metadata = pageMetadata({
   path: "/ganymede",
 });
 
-const steps = [
+const steps: { name: string; body: React.ReactNode; className: string }[] = [
   {
-    name: "Submit",
-    body: "Applicant submits a project idea.",
+    name: "Submit in Krater",
+    body: (
+      <>
+        Applicant submits a project proposal in{" "}
+        <a href={KRATER_URL} className="font-medium text-grape hover:underline">
+          Krater
+        </a>
+        , our application and compute portal.
+      </>
+    ),
     className: "bg-grape-soft",
   },
   {
     name: "Approve",
-    body: "Reviewed by volunteer reviewers for speed and consistency.",
+    body: "Reviewed by volunteer reviewers in Krater and Slack for speed and consistency.",
     className: "bg-orchid-soft",
   },
   {
@@ -35,7 +44,7 @@ const steps = [
   },
   {
     name: "Develop",
-    body: "Participant gets server access and builds, with community and mentor support available.",
+    body: "Participant spends the approved budget on GPU machines through Krater and builds, with community and mentor support available.",
     className: "bg-violet-soft",
   },
   {
@@ -300,9 +309,17 @@ export default function Ganymede() {
         <div className="patch bg-sky-soft p-6 patch-tilt-l">
           <h2 className="font-display text-2xl font-bold">Compute</h2>
           <p className="mt-3 text-ink-soft">
-            Ganymede currently runs on compute sourced opportunistically from
-            cloud providers. The target: self-hosted servers, built from
-            in-kind hardware donations.
+            Approved projects spend their budget through{" "}
+            <a
+              href={KRATER_URL}
+              className="font-medium text-grape hover:underline"
+            >
+              Krater
+            </a>
+            , which rents GPU machines for each job. Ganymede currently runs
+            on compute sourced opportunistically from cloud providers. The
+            target: self-hosted servers, built from in-kind hardware
+            donations.
           </p>
         </div>
         <div className="patch bg-violet-soft p-6 patch-tilt-r">
@@ -336,31 +353,37 @@ export default function Ganymede() {
               Students &amp; researchers
             </h3>
             <p className="mt-3 text-ink-soft">
-              Our pilot is currently invite-only, but the best way to
-              introduce yourself is to join the Patchwork Labs Slack
-              community, or email your project pitch straight to{" "}
-              <Mail to={GANYMEDE_EMAIL} />
-              .
+              Start in Slack, then apply in Krater. Join the Patchwork Labs
+              Slack community and make a Patchwork account. Once you are a
+              full Slack member, sign in to Krater with your Patchwork
+              account and start a proposal.
             </p>
-            <a
-              href={slackUrl("ganymede")}
-              className="stitch mt-5 inline-block bg-grape px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
-            >
-              Join our Slack →
-            </a>
+            <div className="mt-5 flex flex-wrap gap-3">
+              <a
+                href={KRATER_URL}
+                className="stitch inline-block bg-grape px-5 py-2.5 font-medium text-paper transition-transform hover:-translate-y-0.5"
+              >
+                Apply in Krater →
+              </a>
+              <a
+                href={slackUrl("ganymede")}
+                className="stitch inline-block bg-paper px-5 py-2.5 font-medium text-ink transition-transform hover:-translate-y-0.5"
+              >
+                Join our Slack →
+              </a>
+            </div>
             <p className="mt-3 text-sm text-ink-soft">
-              Make a Patchwork Labs account, accept the Slack invite, and accept
-              our{" "}
+              To submit a proposal, you need full Slack membership, which
+              starts after you accept our{" "}
               <Link
                 href="/conduct"
                 className="font-medium text-grape hover:underline"
               >
                 code of conduct
               </Link>
-              . That&rsquo;s it.
-            </p>
-            <p className="mt-3 text-sm text-ink-soft">
-              Before you get compute or grant money, we check your ID.{" "}
+              , and your demographic answers saved in Weave. To get funded, every team
+              member needs ID verification. Participants under 18 also need
+              parent or guardian consent.{" "}
               <Link
                 href={DATA_PAGE_PATH}
                 className="font-medium text-grape hover:underline"
@@ -368,6 +391,9 @@ export default function Ganymede() {
                 Read how the check works
               </Link>
               .
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              Questions before you apply? Email <Mail to={GANYMEDE_EMAIL} />.
             </p>
           </div>
           <div className="patch bg-teal-soft p-6 patch-tilt-r">
