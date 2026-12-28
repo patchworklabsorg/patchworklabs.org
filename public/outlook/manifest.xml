@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Patchwork signature add-in. An admin uploads this in the Microsoft 365
+     admin center. Raise Version with each change. See docs/outlook-addin.md. -->
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+  xmlns:mailappor="http://schemas.microsoft.com/office/mailappversionoverrides/1.0"
+  xsi:type="MailApp">
+  <Id>075d81fd-b0b4-4ebb-be24-54e2b07b308a</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Patchwork Labs</ProviderName>
+  <DefaultLocale>en-US</DefaultLocale>
+  <DisplayName DefaultValue="Patchwork signature"/>
+  <Description DefaultValue="Adds your Patchwork email signature. Pick the design you want."/>
+  <IconUrl DefaultValue="https://www.patchworklabs.org/outlook/icon-64.png"/>
+  <HighResolutionIconUrl DefaultValue="https://www.patchworklabs.org/outlook/icon-128.png"/>
+  <SupportUrl DefaultValue="https://www.patchworklabs.org"/>
+  <AppDomains>
+    <AppDomain>https://www.patchworklabs.org</AppDomain>
+  </AppDomains>
+  <Hosts>
+    <Host Name="Mailbox"/>
+  </Hosts>
+  <Requirements>
+    <Sets>
+      <Set Name="Mailbox" MinVersion="1.5"/>
+    </Sets>
+  </Requirements>
+  <FormSettings>
+    <Form xsi:type="ItemEdit">
+      <DesktopSettings>
+        <SourceLocation DefaultValue="https://www.patchworklabs.org/outlook/picker.html"/>
+      </DesktopSettings>
+    </Form>
+  </FormSettings>
+  <Permissions>ReadWriteItem</Permissions>
+  <Rule xsi:type="ItemIs" ItemType="Message" FormType="Edit"/>
+  <DisableEntityHighlighting>false</DisableEntityHighlighting>
+  <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides" xsi:type="VersionOverridesV1_0">
+    <VersionOverrides xmlns="http://schemas.microsoft.com/office/mailappversionoverrides/1.1" xsi:type="VersionOverridesV1_1">
+      <Requirements>
+        <bt:Sets DefaultMinVersion="1.5">
+          <bt:Set Name="Mailbox"/>
+        </bt:Sets>
+      </Requirements>
+      <Hosts>
+        <Host xsi:type="MailHost">
+          <Runtimes>
+            <Runtime resid="Event.Url">
+              <!-- Classic Outlook on Windows runs the script alone. -->
+              <Override type="javascript" resid="Script.Url"/>
+            </Runtime>
+          </Runtimes>
+          <DesktopFormFactor>
+            <FunctionFile resid="Event.Url"/>
+            <ExtensionPoint xsi:type="MessageComposeCommandSurface">
+              <OfficeTab id="TabDefault">
+                <Group id="composeGroup">
+                  <Label resid="Group.Label"/>
+                  <Control xsi:type="Button" id="pickButton">
+                    <Label resid="Button.Label"/>
+                    <Supertip>
+                      <Title resid="Button.Label"/>
+                      <Description resid="Button.Tip"/>
+                    </Supertip>
+                    <Icon>
+                      <bt:Image size="16" resid="Icon.16"/>
+                      <bt:Image size="32" resid="Icon.32"/>
+                      <bt:Image size="80" resid="Icon.80"/>
+                    </Icon>
+                    <Action xsi:type="ShowTaskpane">
+                      <SourceLocation resid="Picker.Url"/>
+                    </Action>
+                  </Control>
+                </Group>
+              </OfficeTab>
+            </ExtensionPoint>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageCompose"/>
+              </LaunchEvents>
+              <SourceLocation resid="Event.Url"/>
+            </ExtensionPoint>
+          </DesktopFormFactor>
+          <MobileFormFactor>
+            <ExtensionPoint xsi:type="LaunchEvent">
+              <LaunchEvents>
+                <LaunchEvent Type="OnNewMessageCompose" FunctionName="onNewMessageCompose"/>
+              </LaunchEvents>
+              <SourceLocation resid="Event.Url"/>
+            </ExtensionPoint>
+          </MobileFormFactor>
+        </Host>
+      </Hosts>
+      <Resources>
+        <bt:Images>
+          <bt:Image id="Icon.16" DefaultValue="https://www.patchworklabs.org/outlook/icon-16.png"/>
+          <bt:Image id="Icon.32" DefaultValue="https://www.patchworklabs.org/outlook/icon-32.png"/>
+          <bt:Image id="Icon.80" DefaultValue="https://www.patchworklabs.org/outlook/icon-80.png"/>
+        </bt:Images>
+        <bt:Urls>
+          <bt:Url id="Event.Url" DefaultValue="https://www.patchworklabs.org/outlook/event.html"/>
+          <bt:Url id="Script.Url" DefaultValue="https://www.patchworklabs.org/outlook/signature.js"/>
+          <bt:Url id="Picker.Url" DefaultValue="https://www.patchworklabs.org/outlook/picker.html"/>
+        </bt:Urls>
+        <bt:ShortStrings>
+          <bt:String id="Group.Label" DefaultValue="Patchwork"/>
+          <bt:String id="Button.Label" DefaultValue="Patchwork signature"/>
+        </bt:ShortStrings>
+        <bt:LongStrings>
+          <bt:String id="Button.Tip" DefaultValue="Pick the signature for your new emails and replies."/>
+        </bt:LongStrings>
+      </Resources>
+    </VersionOverrides>
+  </VersionOverrides>
+</OfficeApp>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Patchwork signature</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<script src="signature.js"></script>
+<style>
+:root { color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; padding: 16px; background: #f7f5fb; color: #2a2050; font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+h1 { font-size: 20px; line-height: 1.2; margin: 0 0 12px; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #9b7fd4; outline-offset: 2px; }
+.tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.tabs button { min-height: 40px; border: 2px dashed #9b7fd4; border-radius: 8px; background: none; cursor: pointer; }
+.tabs [aria-pressed=true] { background: #6c3ec1; border: 2px solid #6c3ec1; color: #fff; font-weight: 600; }
+#designs { display: grid; gap: 12px; margin: 12px 0; }
+.card { display: block; width: 100%; padding: 10px; text-align: left; background: #fefdff; border: 2px dashed #c9c2dd; border-radius: 10px; cursor: pointer; }
+.card[aria-pressed=true] { border: 2px solid #6c3ec1; background: #f0ebfb; }
+.card b { display: flex; justify-content: space-between; }
+.card b i { font-style: normal; color: #6c3ec1; }
+.shot { display: block; height: 0; overflow: hidden; pointer-events: none; margin-top: 8px; background: #fff; }
+.shot span.in { display: block; width: 460px; transform-origin: 0 0; }
+label { display: block; margin-top: 10px; }
+input { display: block; width: 100%; min-height: 36px; margin-top: 2px; padding: 6px 10px; border: 1px solid #8a83a8; border-radius: 6px; background: #fff; }
+details { border-top: 2px dashed #c9c2dd; padding-top: 12px; }
+summary { cursor: pointer; font-weight: 600; }
+#status { position: sticky; bottom: 0; margin: 12px -16px -16px; padding: 10px 16px; background: #2a2050; color: #fff; }
+#status:empty { display: none; }
+</style>
+</head>
+<body>
+<h1>Pick your signature</h1>
+<div class="tabs" role="group" aria-label="Use for">
+  <button type="button" id="newMail">New emails</button>
+  <button type="button" id="reply">Replies</button>
+</div>
+<div id="designs"></div>
+<details>
+  <summary>Your details</summary>
+  <label>Name <input id="name" maxlength="80"></label>
+  <label>Pronouns <input id="pronouns" maxlength="30"></label>
+  <label>Title <input id="title" maxlength="80"></label>
+</details>
+<div id="status" role="status"></div>
+<script>
+var DESIGNS = [
+  ["running-stitch", "Running stitch"],
+  ["seam", "Seam"],
+  ["quilt-block", "Quilt block"],
+  ["reply-thread", "Reply thread"],
+  ["none", "No Patchwork signature"]
+];
+var FIELDS = ["name", "pronouns", "title"];
+var tab = "newMail", choice, timer;
+function $(id) { return document.getElementById(id); }
+
+function draw() {
+  $("newMail").setAttribute("aria-pressed", tab === "newMail");
+  $("reply").setAttribute("aria-pressed", tab === "reply");
+  $("designs").innerHTML = DESIGNS.map(function (d) {
+    var on = choice[tab] === d[0];
+    // <a> is not allowed in a button, so the preview has no links.
+    var html = d[0] === "none" ? "" : buildHtml(d[0], choice).replace(/<a [^>]*>/g, '<span style="color:#6c3ec1">').replace(/<\/a>/g, "</span>");
+    return '<div class="card" role="button" tabindex="0" data-design="' + d[0] + '" aria-label="' + d[1] + '" aria-pressed="' + on + '"><b>' + d[1] + (on ? "<i>Picked</i>" : "") + "</b>" +
+      (html ? '<span class="shot" aria-hidden="true"><span class="in">' + html + "</span></span>" : "<span>Outlook uses your own signature, if you have one.</span>") + "</div>";
+  }).join("");
+  fit();
+}
+
+// The designs are up to 440px wide and the pane is about 320px.
+function fit() {
+  document.querySelectorAll(".shot").forEach(function (shot) {
+    var inner = shot.firstChild, scale = Math.min(1, shot.clientWidth / 460);
+    inner.style.transform = "scale(" + scale + ")";
+    shot.style.height = Math.ceil(inner.offsetHeight * scale) + "px";
+  });
+}
+
+function save() {
+  var data = { newMail: choice.newMail, reply: choice.reply };
+  // Save only the details that the person changed, so that a new title in
+  // signature.js still reaches everybody else.
+  FIELDS.forEach(function (f) { if (choice.changed[f]) data[f] = choice[f]; });
+  $("status").textContent = "Saving...";
+  Office.context.roamingSettings.set(SETTINGS_KEY, data);
+  Office.context.roamingSettings.saveAsync(function (result) {
+    if (result.status !== Office.AsyncResultStatus.Succeeded) {
+      $("status").textContent = "Outlook could not save this. Try again.";
+      return;
+    }
+    applySignature(function (error) {
+      $("status").textContent = error
+        ? "Saved. Outlook could not change this message, but your next one will use it."
+        : "Saved. Your next messages will use it.";
+    });
+  });
+}
+
+function pick(target) {
+  var card = target.closest("[data-design]");
+  if (!card) return;
+  choice[tab] = card.dataset.design;
+  draw();
+  document.querySelector('[data-design="' + choice[tab] + '"]').focus();
+  save();
+}
+
+Office.onReady(function () {
+  if (!isStaff()) {
+    document.body.innerHTML = "<h1>Patchwork Labs staff only</h1><p>This add-in works only with a patchworklabs.org mailbox.</p>";
+    return;
+  }
+  var saved = Office.context.roamingSettings.get(SETTINGS_KEY) || {};
+  choice = getChoice();
+  choice.changed = {};
+  FIELDS.forEach(function (f) {
+    choice.changed[f] = typeof saved[f] === "string";
+    $(f).value = choice[f];
+    $(f).addEventListener("input", function () {
+      choice[f] = $(f).value.trim();
+      choice.changed[f] = true;
+      draw();
+      clearTimeout(timer);
+      timer = setTimeout(save, 800);
+    });
+  });
+  ["newMail", "reply"].forEach(function (id) {
+    $(id).addEventListener("click", function () { tab = id; draw(); });
+  });
+  $("designs").addEventListener("click", function (e) { pick(e.target); });
+  $("designs").addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(e.target); }
+  });
+  window.addEventListener("resize", fit);
+  draw();
+});
+</script>
+</body>
+</html>

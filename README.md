@@ -20,6 +20,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - `src/app/team/page.tsx` — team bios (photos live in `public/team/`)
 - `src/lib/site.ts` — shared links and contact addresses
 - `src/app/globals.css` — palette (derived from the logo) and stitch/patch styles
+- `public/outlook` — the Outlook signature add-in for staff (see `docs/outlook-addin.md`)
 
 ## Deploy
 
