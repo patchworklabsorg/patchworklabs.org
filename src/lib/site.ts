@@ -50,8 +50,11 @@ export const MAILING_ADDRESS = [
   "Fayston, VT 05673",
   "United States",
 ] as const;
-// Project Ganymede inbox: project pitches and resource donations.
+// Project Ganymede inbox: questions and resource donations.
 export const GANYMEDE_EMAIL = "ganymede@patchworklabs.org";
+// Krater is the Ganymede application and compute portal. Applicants sign in
+// with their Patchwork account through Weave.
+export const KRATER_URL = "https://krater.patchworklabs.org";
 
 export const SITE_URL = "https://patchworklabs.org";
 
