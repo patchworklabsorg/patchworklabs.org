@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Link } from "next-view-transitions";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 import { DONATE_PATH, slackUrl } from "@/lib/site";
@@ -9,6 +10,10 @@ import { DONATE_PATH, slackUrl } from "@/lib/site";
 export default function Nav() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+
+  // A staff card (/team/<name>) stands alone, like the paper card it replaces.
+  const pathname = usePathname();
+  if (pathname.startsWith("/team/")) return null;
 
   return (
     <header className="mx-auto w-full max-w-4xl px-6 py-6">
