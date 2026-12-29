@@ -17,7 +17,9 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - `src/app/page.tsx` — home page
 - `src/app/ganymede/page.tsx` — Project Ganymede
-- `src/app/team/page.tsx` — team bios (photos live in `public/team/`)
+- `src/app/team/page.tsx` — the team page (photos live in `public/team/`)
+- `src/app/team/[name]/page.tsx`: a digital card for each team member (art and QR codes live in `public/team/cards/`)
+- `src/lib/team.ts`: team names, roles, bios and card details
 - `src/lib/site.ts` — shared links and contact addresses
 - `src/app/globals.css` — palette (derived from the logo) and stitch/patch styles
 - `public/outlook` — the Outlook signature add-in for staff (see `docs/outlook-addin.md`)
